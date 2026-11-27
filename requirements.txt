@@ -24,9 +24,6 @@ lime
 
 # --- Member 3: LLM Layer (Keep only the providers you actually use) ---
 requests
-groq
-openai
-huggingface-hub
 
 # --- Member 4: Streamlit UI & Subgraph Visualization ---
 streamlit
