@@ -1,0 +1,1 @@
+# Unified wrapper for 3+ models (Groq/OpenRouter/HF/Ollama) + error handling

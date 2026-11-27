@@ -1,0 +1,1 @@
+# Turns retrieved rows into grounded answers + raw-facts fallback

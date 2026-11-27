@@ -1,0 +1,1 @@
+# Pre-race feature list, types, valid ranges, defaults & UI help text

@@ -1,0 +1,34 @@
+# --- Shared Layer ---
+python-dotenv
+
+# --- Member 1: Preprocessing (Intent & Entity Extraction) ---
+sentence-transformers
+rapidfuzz
+
+# --- Member 2: Graph Retrieval (Neo4j) ---
+neo4j
+
+# --- Member 2: Podium Prediction & Explainability (M1 Model) ---
+# IMPORTANT: Pin scikit-learn, numpy, and joblib to the EXACT versions
+# used in cleaned-version.ipynb when saving your .joblib files.
+pandas
+numpy
+scikit-learn
+joblib
+shap
+lime
+# Uncomment whichever library your saved M1 model uses (if any):
+# xgboost
+# lightgbm
+# torch
+
+# --- Member 3: LLM Layer (Keep only the providers you actually use) ---
+requests
+groq
+openai
+huggingface-hub
+
+# --- Member 4: Streamlit UI & Subgraph Visualization ---
+streamlit
+networkx
+matplotlib

@@ -1,0 +1,1 @@
+# Main entry point (view switcher: Chat vs. Prediction)
