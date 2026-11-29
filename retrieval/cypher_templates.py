@@ -35,7 +35,8 @@ CYPHER_TEMPLATES = {
                     -[:AT_CIRCUIT]->(c:Circuit)
                 WHERE d.driverId = $driverId
                 AND c.circuitId = $circuitId
-                AND r.date < date($before_date)
+                AND ($before_date IS NULL OR r.date < date($before_date))
+                AND ($start_year IS NULL OR r.year >= $start_year)
                 RETURN
                     d.forename + ' ' + d.surname AS Driver,
                     c.circuit_name AS Circuit,
@@ -50,7 +51,8 @@ CYPHER_TEMPLATES = {
                     -[:FOR_RACE]->(r:Race)
                     -[:AT_CIRCUIT]->(c:Circuit {circuitId: $circuitId})
 
-                WHERE r.date < date($before_date)
+                WHERE ($before_date IS NULL OR r.date < date($before_date))
+                AND ($start_year IS NULL OR r.year >= $start_year)
                 AND res.position IS NOT NULL
 
                 RETURN
@@ -292,8 +294,9 @@ CYPHER_TEMPLATES = {
                 r.name AS Race,
                 r.year AS Season,
                 COUNT(DISTINCT p) AS Total_Pit_Stops,
-                MIN(p.milliseconds) / 1000.0 AS Fastest_Stop_Seconds,
-                MAX(p.milliseconds) / 1000.0 AS Longest_Stop_Seconds
+                MIN(CASE WHEN p.milliseconds > 0 THEN p.milliseconds END) / 1000.0 AS Fastest_Stop_Seconds,
+                MAX(CASE WHEN p.milliseconds > 0 THEN p.milliseconds END) / 1000.0 AS Longest_Stop_Seconds,
+                ROUND(AVG(CASE WHEN p.milliseconds > 0 THEN p.milliseconds END) / 1000.0, 2) AS Average_Duration_Seconds
         """
 
 
@@ -521,25 +524,29 @@ def select_template(intent: Intent, question: str, entities=None) -> str:
             return "teammate_comparison"
         raise ValueError("Head-to-head comparison requires either two drivers or two constructors")
     elif intent == Intent.RACE_AND_CIRCUIT_FACTS:
+        if drivers and race and has("finish", "result", "point", "podium", "win", "won"):
+            return "driver_race_result"
         if has("winner", "won", "podium"):
             return "race_podium"
-        if drivers and race and has("finish", "result", "point"):
-            return "driver_race_result"
         if has("where", "located", "location", "country", "city", "venue", "held", "hosted"):
             return "race_venue" if race else "circuit_location"
     elif intent == Intent.QUALIFYING_AND_GRID:
         if has("gained", "gain", "places made up", "positions made up"):
             return "race_grid_gains"
+        if drivers and race and has("qualif", "pole"):
+            return "driver_race_qualifying"
         if has("top three", "top 3", "top-three"):
             return "race_qualifying_top_three"
-        if drivers and race and has("qualif"):
-            return "driver_race_qualifying"
         if has("pole", "qualified first"):
             return "driver_pole_positions"
     elif intent == Intent.PIT_STOPS_AND_STRATEGY:
         if has("average", "mean"):
-            return "driver_average_pit_stop"
-        if has("fastest", "quickest"):
+            return "driver_race_pit_stops" if drivers and race else "driver_average_pit_stop"
+        if has("fastest", "quickest", "longest"):
+            if drivers and race:
+                return "driver_race_pit_stops"
+            if has("longest") or drivers:
+                raise ValueError("A driver and race are required for this pit stop comparison")
             return "fastest_pit_stop"
         if has("how many", "number of", "total pit stops"):
             return "driver_season_pit_stops" if season is not None and not race else "driver_race_pit_stops"
@@ -557,9 +564,9 @@ def select_template(intent: Intent, question: str, entities=None) -> str:
         if entities is None:
             if has("retir", "dnf", "finish") or reasons:
                 return "driver_retirement_reasons" if reasons else "driver_dnfs"
-        elif len(constructors) == 1 and not drivers:
+        elif len(constructors) == 1 and not drivers and (reasons or has("retir", "dnf", "finish")):
             return "constructor_retirement_reasons" if reasons else "constructor_dnfs"
-        elif len(drivers) == 1 and not constructors:
+        elif len(drivers) == 1 and not constructors and (reasons or has("retir", "dnf", "finish")):
             return "driver_retirement_reasons" if reasons else "driver_dnfs"
         else:
             raise ValueError("Exactly one driver or constructor is required")

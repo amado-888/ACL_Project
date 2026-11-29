@@ -2,7 +2,7 @@
 from retrieval.neo4j_client import Neo4jClient
 
 
-def get_driver_history(driver_id: int, race_id: int) -> dict:
+def get_driver_history(driver_id: int, race_id: int, *, client=None) -> dict:
     query = """
         MATCH (target:Race {raceId: $raceId})
 
@@ -30,7 +30,9 @@ def get_driver_history(driver_id: int, race_id: int) -> dict:
             AVG(res.position) AS Average_Finish
     """
 
-    client = Neo4jClient()
+    owns_client = client is None
+    if owns_client:
+        client = Neo4jClient()
 
     try:
         rows = client.execute_query(
@@ -44,10 +46,11 @@ def get_driver_history(driver_id: int, race_id: int) -> dict:
         return rows[0] if rows else {}
 
     finally:
-        client.close()
+        if owns_client:
+            client.close()
 
 
-def get_circuit_history(driver_id: int, race_id: int) -> dict:
+def get_circuit_history(driver_id: int, race_id: int, *, client=None) -> dict:
     query = """
         MATCH (target:Race {raceId: $raceId})
               -[:AT_CIRCUIT]->(c:Circuit)
@@ -77,7 +80,9 @@ def get_circuit_history(driver_id: int, race_id: int) -> dict:
             AVG(res.position) AS Average_Finish
     """
 
-    client = Neo4jClient()
+    owns_client = client is None
+    if owns_client:
+        client = Neo4jClient()
 
     try:
         rows = client.execute_query(
@@ -91,11 +96,12 @@ def get_circuit_history(driver_id: int, race_id: int) -> dict:
         return rows[0] if rows else {}
 
     finally:
-        client.close()
+        if owns_client:
+            client.close()
 
 
 
-def get_recent_form(driver_id: int, race_id: int) -> dict:
+def get_recent_form(driver_id: int, race_id: int, *, client=None) -> dict:
     query = """
         MATCH (target:Race {raceId: $raceId})
 
@@ -127,7 +133,9 @@ def get_recent_form(driver_id: int, race_id: int) -> dict:
             AVG(res.position) AS Average_Finish
     """
 
-    client = Neo4jClient()
+    owns_client = client is None
+    if owns_client:
+        client = Neo4jClient()
 
     try:
         rows = client.execute_query(
@@ -141,10 +149,11 @@ def get_recent_form(driver_id: int, race_id: int) -> dict:
         return rows[0] if rows else {}
 
     finally:
-        client.close()
+        if owns_client:
+            client.close()
 
 
-def get_constructor_history(constructor_id: int, race_id: int) -> dict:
+def get_constructor_history(constructor_id: int, race_id: int, *, client=None) -> dict:
     query = """
         MATCH (target:Race {raceId: $raceId})
 
@@ -174,7 +183,9 @@ def get_constructor_history(constructor_id: int, race_id: int) -> dict:
             AVG(res.position) AS Average_Finish
     """
 
-    client = Neo4jClient()
+    owns_client = client is None
+    if owns_client:
+        client = Neo4jClient()
 
     try:
         rows = client.execute_query(
@@ -188,27 +199,31 @@ def get_constructor_history(constructor_id: int, race_id: int) -> dict:
         return rows[0] if rows else {}
 
     finally:
+        if owns_client:
+            client.close()
+
+
+
+def get_prediction_context(driver_id: int, constructor_id: int, race_id: int) -> dict:
+    """Validate identities and reuse one driver; never use the target race result."""
+    if any(type(x) is not int or x <= 0 for x in (driver_id, constructor_id, race_id)):
+        raise ValueError("Driver, constructor and race IDs must be positive integers")
+    client = Neo4jClient()
+    try:
+        exists = client.execute_query("""
+            MATCH (d:Driver {driverId: $driverId})
+            MATCH (c:Constructor {constructorId: $constructorId})
+            MATCH (r:Race {raceId: $raceId})
+            WHERE r.date IS NOT NULL
+            RETURN 1 AS valid LIMIT 1
+        """, {"driverId": driver_id, "constructorId": constructor_id, "raceId": race_id})
+        if not exists:
+            raise ValueError("Unknown driver, constructor or target race (or missing race date)")
+        return {
+            "driver_history": get_driver_history(driver_id, race_id, client=client),
+            "circuit_history": get_circuit_history(driver_id, race_id, client=client),
+            "recent_form": get_recent_form(driver_id, race_id, client=client),
+            "constructor_history": get_constructor_history(constructor_id, race_id, client=client),
+        }
+    finally:
         client.close()
-
-
-
-def get_prediction_context(
-    driver_id: int,
-    constructor_id: int,
-    race_id: int
-) -> dict:
-
-    return {
-        "driver_history": get_driver_history(
-            driver_id, race_id
-        ),
-        "circuit_history": get_circuit_history(
-            driver_id, race_id
-        ),
-        "recent_form": get_recent_form(
-            driver_id, race_id
-        ),
-        "constructor_history": get_constructor_history(
-            constructor_id, race_id
-        )
-    }

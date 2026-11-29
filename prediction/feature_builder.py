@@ -6,7 +6,7 @@ import numpy as np
 from prediction.feature_specs import FEATURE_NAMES, FEATURE_SPECS
 
 
-def build_features(values: dict):
+def build_features(values: dict, *, strict_standings: bool = False):
     feature_values = {}
     defaulted_fields = []
 
@@ -14,6 +14,8 @@ def build_features(values: dict):
         value = values.get(spec.name)
 
         if value is None:
+            if strict_standings and spec.name.startswith("prev_"):
+                raise ValueError(f"Confirmed standings required: {spec.name}")
             if spec.name == "gap_to_pole_pct":
                 feature_values[spec.name] = np.nan
                 defaulted_fields.append(spec.name)

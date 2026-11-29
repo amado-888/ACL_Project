@@ -4,6 +4,33 @@ from retrieval.neo4j_client import Neo4jClient
 from retrieval.cypher_templates import CYPHER_TEMPLATES, select_template
 from neo4j.graph import Path
 
+def _validate_entities(entities: ExtractedEntities):
+    """Fail before DB access for malformed entity IDs or conflicting dates."""
+    for records, key in ((entities.drivers, "driverId"),
+                         (entities.constructors, "constructorId"),
+                         (entities.circuits, "circuitId"),
+                         ([entities.race] if entities.race is not None else [], "raceId")):
+        for record in records:
+            value = record.get(key) if isinstance(record, dict) else None
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"Invalid or missing {key}")
+    years = [entities.season]
+    if entities.year_range is not None:
+        years.extend([entities.year_range.start, entities.year_range.end])
+        if entities.season is not None:
+            raise ValueError("Specify a season or a year range, not both")
+    if any(y is not None and (type(y) is not int or not 1 <= y <= 9998) for y in years):
+        raise ValueError("Invalid year")
+    if entities.year_range is not None:
+        a, b = entities.year_range.start, entities.year_range.end
+        if a is not None and b is not None and a > b:
+            raise ValueError("Invalid year range")
+    if entities.race and entities.season is not None:
+        race_year = entities.race.get("year")
+        if race_year is not None and race_year != entities.season:
+            raise ValueError("Race and season conflict")
+
+
 def retrieve(
     intent: Intent,
     entities: ExtractedEntities,
@@ -12,11 +39,19 @@ def retrieve(
 ) -> RetrievalResult:
 
     
+    _validate_entities(entities)
+
     if template_name is None:
         template_name = select_template(intent, question, entities)
 
     if template_name not in CYPHER_TEMPLATES.get(intent, {}):
         raise ValueError("Template is not supported for this intent")
+
+    if entities.year_range is not None and template_name not in {
+        "constructor_reliability", "teammate_comparison", "driver_constructor_changes",
+        "driver_wins_at_circuit", "driver_average_finish_at_circuit"
+    }:
+        raise ValueError("This template does not support a year range; choose a single season")
 
     if template_name in (
         "constructor_season_points",
@@ -36,26 +71,20 @@ def retrieve(
 
     elif template_name == "constructor_reliability":
 
-        if not entities.constructors:
-            raise ValueError("Constructor is required")
+        if len(entities.constructors) != 1:
+            raise ValueError("Exactly one constructor is required")
 
-        if (
-            entities.year_range is None
-            or entities.year_range.start is None
-            or entities.year_range.end is None
-        ):
-            raise ValueError("Start and end years are required")
-
-        if entities.year_range.start > entities.year_range.end:
-            raise ValueError("Invalid year range")
-
+        start = end = entities.season
+        if entities.year_range is not None:
+            start, end = entities.year_range.start, entities.year_range.end
+        if start is None or end is None:
+            raise ValueError("A season or a complete year range is required")
         params = {
             "constructorId": entities.constructors[0]["constructorId"],
-            "start_year": entities.year_range.start,
-            "end_year": entities.year_range.end
+            "start_year": start,
+            "end_year": end
         }
 
-    
     elif template_name == "constructor_comparison":
         if len(entities.constructors) != 2:
             raise ValueError("Exactly two constructors are required")
@@ -183,8 +212,8 @@ def retrieve(
 
     elif template_name == "circuit_location":
 
-        if not entities.circuits:
-            raise ValueError("Circuit is required")
+        if len(entities.circuits) != 1:
+            raise ValueError("Exactly one circuit is required")
 
         params = {
             "circuitId": entities.circuits[0]["circuitId"]
@@ -201,16 +230,22 @@ def retrieve(
         if len(entities.drivers) != 1 or len(entities.circuits) != 1:
             raise ValueError("Driver and circuit are required")
 
-        if entities.year_range is None or entities.year_range.end is None:
-            raise ValueError("End year is required")
+        start = end = entities.season
+        if entities.year_range is not None:
+            start, end = entities.year_range.start, entities.year_range.end
 
         params = {
             "driverId": entities.drivers[0]["driverId"],
             "circuitId": entities.circuits[0]["circuitId"],
-            "before_date": f"{entities.year_range.end + 1}-01-01"
+            "start_year": start,
+            "before_date": f"{end + 1:04d}-01-01" if end is not None else None
         }
 
-    else:
+    elif template_name in {
+        "driver_season_summary", "driver_season_podiums", "driver_pole_positions",
+        "driver_average_pit_stop", "driver_season_pit_stops", "driver_dnfs",
+        "driver_retirement_reasons"
+    }:
 
         if len(entities.drivers) != 1 or entities.season is None:
             raise ValueError("Driver and season are required")
@@ -220,6 +255,12 @@ def retrieve(
             "year": entities.season
         }
 
+
+    else:
+        raise ValueError("No parameter mapping for this template")
+
+    if entities.race is not None and "raceId" not in params:
+        raise ValueError("This template does not support a specific race; clarify the requested scope")
 
     cypher = CYPHER_TEMPLATES[intent][template_name]
 
@@ -259,6 +300,12 @@ def retrieve(
         scope += " Retirement counts use positionText R only."
     elif template_name == "driver_pole_positions":
         scope += " First qualifying position, not necessarily final starting grid pole."
+    if template_name in {"constructor_comparison", "driver_season_comparison", "driver_race_comparison"} and len(rows) == 1:
+        scope += " Only one requested entity has matching records; comparison is incomplete."
+    if template_name == "race_grid_gains":
+        scope += " Only positive gains with a valid grid and classified finish; ties sorted alphabetically."
+    if template_name in {"driver_average_finish_at_circuit", "driver_race_result"}:
+        scope += " Missing classified finishing positions are not treated as a finishing rank."
     return RetrievalResult(
         intent=intent,
         template_name=template_name,
