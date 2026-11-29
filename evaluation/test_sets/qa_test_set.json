@@ -1,0 +1,798 @@
+[
+    {
+        "id": "QA001",
+        "question": "How many points did Lewis Hamilton score in 2021?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_season_summary",
+        "expected": {
+            "Points": 385.5,
+            "Wins": 8
+        }
+    },
+    {
+        "id": "QA002",
+        "question": "How many podiums did Lewis Hamilton achieve in 2021?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_season_podiums",
+        "expected": {
+            "Podiums": 17
+        }
+    },
+    {
+        "id": "QA003",
+        "question": "How many wins did Hamilton have at Silverstone before 2020?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "circuits": [
+                {
+                    "circuitId": 9
+                }
+            ],
+            "year_range": {
+                "end": 2019
+            }
+        },
+        "expected_template": "driver_wins_at_circuit",
+        "expected": {
+            "Wins": 6
+        }
+    },
+    {
+        "id": "QA004",
+        "question": "How many podiums did Hamilton achieve in 2020?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2020
+        },
+        "expected_template": "driver_season_podiums",
+        "expected": {
+            "Podiums": 14
+        }
+    },
+    {
+        "id": "QA005",
+        "question": "How many points did Ferrari score in 2021?",
+        "intent": "constructor_performance",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 6
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_season_points",
+        "expected": {
+            "Points": 322.5
+        }
+    },
+    {
+        "id": "QA006",
+        "question": "How reliable was Williams from 2014 to 2021?",
+        "intent": "constructor_performance",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 3
+                }
+            ],
+            "year_range": {
+                "start": 2014,
+                "end": 2021
+            }
+        },
+        "expected_template": "constructor_reliability",
+        "expected": {
+            "Reliability": 0.83125
+        }
+    },
+    {
+        "id": "QA007",
+        "question": "How many races did Red Bull win in 2021?",
+        "intent": "constructor_performance",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 9
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_season_wins",
+        "expected": {
+            "Wins": 11
+        }
+    },
+    {
+        "id": "QA008",
+        "question": "Compare Hamilton and Bottas as teammates",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 822
+                }
+            ]
+        },
+        "expected_template": "teammate_comparison",
+        "expected": {
+            "Shared_Races": 100,
+            "Driver1_Ahead": 75,
+            "Driver2_Ahead": 25
+        }
+    },
+    {
+        "id": "QA009",
+        "question": "Compare Hamilton and Bottas in 2020",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 822
+                }
+            ],
+            "season": 2020
+        },
+        "expected_template": "teammate_comparison",
+        "expected": {
+            "Shared_Races": 16,
+            "Driver1_Ahead": 12,
+            "Driver2_Ahead": 4
+        }
+    },
+    {
+        "id": "QA010",
+        "question": "Where is Silverstone Circuit located?",
+        "intent": "race_and_circuit_facts",
+        "entities": {
+            "circuits": [
+                {
+                    "circuitId": 9
+                }
+            ]
+        },
+        "expected_template": "circuit_location",
+        "expected": {
+            "Circuit": "Silverstone Circuit",
+            "Location": "Silverstone",
+            "Country": "UK"
+        }
+    },
+    {
+        "id": "QA011",
+        "question": "Who won the 2019 German Grand Prix?",
+        "intent": "race_and_circuit_facts",
+        "entities": {
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "race_podium",
+        "expected": {
+            "Position": 1,
+            "Driver": "Max Verstappen"
+        },
+        "expected_graph": true
+    },
+    {
+        "id": "QA012",
+        "question": "Who gained the most positions at the 2019 German Grand Prix?",
+        "intent": "qualifying_and_grid",
+        "entities": {
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "race_grid_gains",
+        "expected": {
+            "Driver": "Sebastian Vettel",
+            "Positions_Gained": 18
+        },
+        "expected_graph": true
+    },
+    {
+        "id": "QA013",
+        "question": "How many pole positions did Hamilton achieve in 2020?",
+        "intent": "qualifying_and_grid",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2020
+        },
+        "expected_template": "driver_pole_positions",
+        "expected": {
+            "Poles": 10
+        }
+    },
+    {
+        "id": "QA014",
+        "question": "Who recorded the fastest pit stop in the 2011 Australian Grand Prix?",
+        "intent": "pit_stops_and_strategy",
+        "entities": {
+            "race": {
+                "raceId": 841
+            }
+        },
+        "expected_template": "fastest_pit_stop",
+        "expected": {
+            "Driver": "Jenson Button",
+            "Milliseconds": 16867
+        }
+    },
+    {
+        "id": "QA015",
+        "question": "What was Hamilton's average pit stop duration in 2021?",
+        "intent": "pit_stops_and_strategy",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_average_pit_stop",
+        "expected": {
+            "Total_Pit_Stops": 47,
+            "Average_Duration_Seconds": 214.77
+        }
+    },
+    {
+        "id": "QA016",
+        "question": "Which driver scored the most points in 2020?",
+        "intent": "season_and_history",
+        "entities": {
+            "season": 2020
+        },
+        "expected_template": "season_points_leader",
+        "expected": {
+            "Driver": "Lewis Hamilton",
+            "Points": 347
+        }
+    },
+    {
+        "id": "QA017",
+        "question": "Which driver won the most races in 2021?",
+        "intent": "season_and_history",
+        "entities": {
+            "season": 2021
+        },
+        "expected_template": "season_wins_leader",
+        "expected": {
+            "Driver": "Max Verstappen",
+            "Wins": 10
+        }
+    },
+    {
+        "id": "QA018",
+        "question": "How many DNFs did Hamilton have in 2021?",
+        "intent": "retirements_and_dnfs",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_dnfs",
+        "expected": {
+            "DNFs": 1
+        }
+    },
+    {
+        "id": "QA019",
+        "question": "Compare Hamilton and Bottas from 2017 to 2019",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 822
+                }
+            ],
+            "year_range": {
+                "start": 2017,
+                "end": 2019
+            }
+        },
+        "expected_template": "teammate_comparison",
+        "expected": {
+            "Shared_Races": 62,
+            "Driver1_Ahead": 45,
+            "Driver2_Ahead": 17
+        }
+    },
+    {
+        "id": "QA020",
+        "question": "Compare Mercedes and Red Bull in 2021",
+        "intent": "head_to_head",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 131
+                },
+                {
+                    "constructorId": 9
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_comparison",
+        "expected": [
+            {
+                "Constructor": "Mercedes",
+                "Points": 604.5,
+                "Wins": 9,
+                "Podiums": 28
+            },
+            {
+                "Constructor": "Red Bull",
+                "Points": 578.5,
+                "Wins": 11,
+                "Podiums": 23
+            }
+        ]
+    },
+    {
+        "id": "QA021",
+        "question": "Who finished on the podium at the 2019 German Grand Prix?",
+        "intent": "race_and_circuit_facts",
+        "entities": {
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "race_podium",
+        "expected": [
+            {
+                "Position": 1,
+                "Driver": "Max Verstappen"
+            },
+            {
+                "Position": 2,
+                "Driver": "Sebastian Vettel"
+            },
+            {
+                "Position": 3,
+                "Driver": "Daniil Kvyat"
+            }
+        ],
+        "expected_graph": true
+    },
+    {
+        "id": "QA022",
+        "question": "How many points did Hamilton score in 1900?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 1900
+        },
+        "expected_template": "driver_season_summary",
+        "expected_empty": true
+    },
+    {
+        "id": "QA023",
+        "question": "How many podiums did Max Verstappen achieve in 1990?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 830
+                }
+            ],
+            "season": 1990
+        },
+        "expected_template": "driver_season_podiums",
+        "expected_empty": true
+    },
+    {
+        "id": "QA024",
+        "question": "Compare Hamilton and Bottas as teammates in 2010",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 822
+                }
+            ],
+            "season": 2010
+        },
+        "expected_template": "teammate_comparison",
+        "expected_empty": true
+    },
+    {
+        "id": "QA025",
+        "question": "How many DNFs did Mercedes have in 2021?",
+        "intent": "retirements_and_dnfs",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 131
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_dnfs",
+        "expected": {
+            "Total_Entries": 44,
+            "DNFs": 5
+        }
+    },
+    {
+        "id": "QA026",
+        "question": "What were the retirement reasons for Mercedes in 2021?",
+        "intent": "retirements_and_dnfs",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 131
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_retirement_reasons",
+        "expected": [
+            {
+                "Reason": "Collision",
+                "Occurrences": 3
+            },
+            {
+                "Reason": "Damage",
+                "Occurrences": 1
+            },
+            {
+                "Reason": "Wheel nut",
+                "Occurrences": 1
+            }
+        ]
+    },
+    {
+        "id": "QA027",
+        "question": "How many pit stops did Hamilton make in the 2019 German Grand Prix?",
+        "intent": "pit_stops_and_strategy",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "driver_race_pit_stops",
+        "expected": {
+            "Total_Pit_Stops": 6,
+            "Fastest_Stop_Seconds": 19.61,
+            "Longest_Stop_Seconds": 69.022
+        }
+    },
+    {
+        "id": "QA028",
+        "question": "Who were the top three qualifiers at the 2019 German Grand Prix?",
+        "intent": "qualifying_and_grid",
+        "entities": {
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "race_qualifying_top_three",
+        "expected": [
+            {
+                "Driver": "Lewis Hamilton",
+                "Qualifying_Position": 1
+            },
+            {
+                "Driver": "Max Verstappen",
+                "Qualifying_Position": 2
+            },
+            {
+                "Driver": "Valtteri Bottas",
+                "Qualifying_Position": 3
+            }
+        ],
+        "expected_graph": true
+    },
+    {
+        "id": "QA029",
+        "question": "What was Hamilton's average finishing position at Silverstone before 2020?",
+        "intent": "driver_performance",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "circuits": [
+                {
+                    "circuitId": 9
+                }
+            ],
+            "year_range": {
+                "end": 2019
+            }
+        },
+        "expected_template": "driver_average_finish_at_circuit",
+        "expected": {
+            "Driver": "Lewis Hamilton",
+            "Circuit": "Silverstone Circuit",
+            "Classified_Entries": 13,
+            "Average_Finish": 3.46
+        }
+    },
+    {
+        "id": "QA030",
+        "question": "Which drivers changed constructors between 2020 and 2021?",
+        "intent": "season_and_history",
+        "entities": {
+            "year_range": {
+                "start": 2020,
+                "end": 2021
+            }
+        },
+        "expected_template": "driver_constructor_changes",
+        "expected": [
+            {
+                "Driver": "Carlos Sainz",
+                "Previous_Constructor": "McLaren",
+                "New_Constructor": "Ferrari"
+            },
+            {
+                "Driver": "Daniel Ricciardo",
+                "Previous_Constructor": "Renault",
+                "New_Constructor": "McLaren"
+            },
+            {
+                "Driver": "Esteban Ocon",
+                "Previous_Constructor": "Renault",
+                "New_Constructor": "Alpine F1 Team"
+            },
+            {
+                "Driver": "George Russell",
+                "Previous_Constructor": "Mercedes",
+                "New_Constructor": "Williams"
+            },
+            {
+                "Driver": "Lance Stroll",
+                "Previous_Constructor": "Racing Point",
+                "New_Constructor": "Aston Martin"
+            },
+            {
+                "Driver": "Sebastian Vettel",
+                "Previous_Constructor": "Ferrari",
+                "New_Constructor": "Aston Martin"
+            },
+            {
+                "Driver": "Sergio Pérez",
+                "Previous_Constructor": "Racing Point",
+                "New_Constructor": "Red Bull"
+            }
+        ]
+    },
+    {
+        "id": "QA031",
+        "question": "How many podiums did Mercedes achieve in 2021?",
+        "intent": "constructor_performance",
+        "entities": {
+            "constructors": [
+                {
+                    "constructorId": 131
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "constructor_season_podiums",
+        "expected": {
+            "Podiums": 28
+        }
+    },
+    {
+        "id": "QA032",
+        "question": "Compare Hamilton and Bottas by points in 2020",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 822
+                }
+            ],
+            "season": 2020
+        },
+        "expected_template": "driver_season_comparison",
+        "expected": [
+            {
+                "Driver": "Lewis Hamilton",
+                "Points": 347
+            },
+            {
+                "Driver": "Valtteri Bottas",
+                "Points": 223
+            }
+        ]
+    },
+    {
+        "id": "QA033",
+        "question": "Compare Hamilton and Vettel in the 2019 German Grand Prix",
+        "intent": "head_to_head",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                },
+                {
+                    "driverId": 20
+                }
+            ],
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "driver_race_comparison",
+        "expected": [
+            {
+                "Driver": "Sebastian Vettel",
+                "Finishing_Position": 2,
+                "Points": 18
+            },
+            {
+                "Driver": "Lewis Hamilton",
+                "Finishing_Position": 9,
+                "Points": 2
+            }
+        ]
+    },
+    {
+        "id": "QA034",
+        "question": "Where was the 2019 German Grand Prix held?",
+        "intent": "race_and_circuit_facts",
+        "entities": {
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "race_venue",
+        "expected_graph": true,
+        "expected": {
+            "Circuit": "Hockenheimring"
+        }
+    },
+    {
+        "id": "QA035",
+        "question": "Where did Hamilton finish in the 2019 German Grand Prix?",
+        "intent": "race_and_circuit_facts",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "driver_race_result",
+        "expected_graph": true,
+        "expected": {
+            "Finishing_Position": 9,
+            "Points": 2
+        }
+    },
+    {
+        "id": "QA036",
+        "question": "What was Hamilton’s qualifying position in the 2019 German Grand Prix?",
+        "intent": "qualifying_and_grid",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "race": {
+                "raceId": 1020
+            }
+        },
+        "expected_template": "driver_race_qualifying",
+        "expected_graph": true,
+        "expected": {
+            "Qualifying_Position": 1
+        }
+    },
+    {
+        "id": "QA037",
+        "question": "How many pit stops did Hamilton make in the 2021 season?",
+        "intent": "pit_stops_and_strategy",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_season_pit_stops",
+        "expected": {
+            "Total_Pit_Stops": 47
+        }
+    },
+    {
+        "id": "QA038",
+        "question": "Which constructor scored the most points in 2021?",
+        "intent": "season_and_history",
+        "entities": {
+            "season": 2021
+        },
+        "expected_template": "season_constructor_points_leader",
+        "expected": {
+            "Constructor": "Mercedes",
+            "Points": 604.5
+        }
+    },
+    {
+        "id": "QA039",
+        "question": "What were Hamilton’s retirement reasons in 2021?",
+        "intent": "retirements_and_dnfs",
+        "entities": {
+            "drivers": [
+                {
+                    "driverId": 1
+                }
+            ],
+            "season": 2021
+        },
+        "expected_template": "driver_retirement_reasons",
+        "expected": [
+            {
+                "Reason": "Collision",
+                "Occurrences": 1
+            }
+        ]
+    }
+]
