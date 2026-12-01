@@ -1,61 +1,44 @@
-MS3 Member 2 — Explanation update
+MS3 Member 2 — XAI runtime guide (final standalone validation)
 
-Extract this archive into ACL_Project. Only prediction/explainer.py is replaced;
-the evaluation script and this README are new. Existing shared schemas, predictor,
-bundle, model artifacts and other members' files are unchanged.
+See README_MEMBER2_FINAL.md for setup, integration and model provenance.
+See evaluation/member2_prediction_error_analysis.md for final metrics and limitations.
 
-Run in .venv-ms3:
-  python -m evaluation.eval_prediction_explanations --smoke
+Required trusted artifacts in models/:
+  podium_model.joblib
+  preprocessor.joblib
+  xai_training_reference.csv
+  global_shap_summary.json
+  prediction_config.json
 
-This runs real SHAP and LIME on a disposable synthetic test classifier in memory.
-It does NOT train, replace or evaluate the MS1 model. No synthetic artifacts are saved.
-The smoke check covers present and missing qualifying gaps, eight-feature mapping,
-SHAP additivity and plot generation. It requires shap, lime, sklearn, matplotlib,
-pandas, numpy and joblib. If needed install missing dependencies in .venv-ms3.
+The original fitted artifacts were unavailable. The RF and preprocessor were
+reproduced outside the app; exact identity is not established and course staff
+approval remains unconfirmed. No model fitting takes place during inference.
 
-When the original MS1 artifacts are recovered, the models folder must contain:
-  podium_model.joblib          saved fitted classifier, binary predict_proba
-  preprocessor.joblib          saved matching fitted MS1 ColumnTransformer
-  xai_training_reference.csv   original full-history raw X_train (<=2018), ordered
-                              exactly as prediction.feature_specs.FEATURE_NAMES,
-                              no targets or identifiers, missing gaps retained
-  global_shap_summary.json     nonempty JSON array of verified MS1 global SHAP
-                              finding strings for the selected model
-
-If the original live Kaggle variables become available, export X_train with
-X_train[FEATURE_NAMES].to_csv(..., index=False), replacing FEATURE_NAMES with
-its literal ordered list from feature_specs.py. Do not rerun training without
-permission. Do not substitute test cases or the current KG for training reference.
-The RF artifact pair should reproduce the original full-history MS1 inference;
-verify model identity, versions, fitted preprocessor and held-out metrics first.
-The existing predictor expects sklearn predict_proba; a Keras NN would require
-an adapter and the matching scaler, and is not supported by this batch.
-
-Run only after recovering and verifying those files, with Neo4j running:
+Run in .venv-ms3 with Neo4j running:
   python -m evaluation.eval_prediction_explanations --live
+  python -m evaluation.eval_error_analysis --live-gold
 
-Writes evaluation/prediction_evaluation_results.json; reports classifications,
-SHAP residuals, LIME R^2, local surrogate prediction and rules. Requires >=5 cases
-and both predicted classes, not merely both actual classes. A wrong prediction
-is an evaluation outcome, not a software test failure. Review error cases and
-LIME fidelity; neither explanation is causal.
+Seven live cases completed, both predicted classes represented; five correct.
+Six test-era cases are reported separately from the one validation-era case.
 
-Integration interface:
+Integration:
   from prediction.explainer import predict_with_explanations
   bundle, local = predict_with_explanations(driver, race, values, context)
-  # bundle is the existing shared PredictionBundle; local contains SHAP baseline,
-  # LIME rules, R^2, local prediction and combined Matplotlib figure.
-  # Pass LIME structured results separately if the narrator needs them.
-  # context = get_prediction_context(driver_id, constructor_id, race_id)
 
-SHAP uses the original MS1 reference protocol: sample 200 training rows with seed
-42, transform with the saved preprocessor, explain the podium probability, sum
-the missing-gap indicator contribution into the raw qualifying-gap feature and
-verify additivity. LIME uses all transformed training rows, seed 42, categorical
-missing-gap and home-race columns, and 5000 samples for live explanations.
-RF uses interventional TreeSHAP; other compatible binary estimators use exact
-probability-space SHAP (not the original LR log-odds explanation).
+bundle is the shared PredictionBundle. local includes probability, SHAP baseline,
+contributions, LIME rules, R², surrogate estimate and Matplotlib figure. Pass
+LIME separately where needed and render the live figure, not its JSON null.
 
-Verification in the assistant environment: syntax passed; actual SHAP synthetic
-checks passed with a stub at the LIME boundary, because lime is not installed
-there. Full real-LIME smoke test and original-model inference remain pending.
+SHAP: transform original raw training reference using the saved preprocessor;
+select 200 rows with np.random.default_rng(42), without replacement; use
+Independent masker max_samples=200, interventional TreeSHAP, podium class
+probability, merge missing-gap contribution into qualifying gap. Check local
+accuracy to absolute tolerance 1e-5; use Exact SHAP with the same masker and
+probability function when TreeSHAP fails the check, then validate again.
+Global summary uses the full 1,359-row test set, not sampled training rows.
+Eight global rows required Exact SHAP. All seven live local checks passed;
+these local cases did not exercise the fallback.
+
+LIME: all transformed training rows, seed 42, categorical missing-gap and home
+race columns, 5,000 perturbations. It is a supplementary surrogate, not the
+model probability or a causal explanation. Report R² and pointwise discrepancy.
