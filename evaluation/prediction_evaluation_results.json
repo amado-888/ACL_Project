@@ -1,0 +1,794 @@
+[
+  {
+    "id": "PRED001",
+    "driver": "Charles Leclerc",
+    "race": "2022 Bahrain Grand Prix",
+    "probability": 0.8828090108931554,
+    "predicted_class": 1,
+    "actual_class": 1,
+    "actual_finish": 1,
+    "correct": true,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.2384074920566164e-06,
+    "lime_r2": 0.8271558033304792,
+    "lime_local_probability": 0.5497919225132961,
+    "lime_rules": [
+      {
+        "rule": "grid <= 7.00",
+        "weight": 0.45842024835437295
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.055944551977820826
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.051216702720403094
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.04745544046832458
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.038651200997022774
+      },
+      {
+        "rule": "driver_age <= 26.40",
+        "weight": -0.02654999433185852
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": 0.01237005828400988
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": 0.005327690250108349
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": 0.0038439287104146606
+      }
+    ],
+    "bundle": {
+      "driver": "Charles Leclerc",
+      "race": "2022 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 1.0,
+        "gap_to_pole_pct": 0.0,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 24.4,
+        "is_home_race": 0.0
+      },
+      "probability": 0.8828090108931554,
+      "threshold": 0.5,
+      "predicted_class": "Podium",
+      "defaulted_fields": [],
+      "actual_finish": 1,
+      "positive_contributions": [
+        {
+          "feature": "grid",
+          "value": 1.0,
+          "contribution": 0.4504953553061137
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 0.0,
+          "contribution": 0.12876119424528554
+        },
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.015391802985663504
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": 0.008766274819143405
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "driver_age",
+          "value": 24.4,
+          "contribution": -0.01115702483257678
+        },
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.004939457308762485
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.0007567232039355076
+        },
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": -0.00017652461213089055
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=81, Previous_Wins=2, Previous_Podiums=13, Previous_Points=560.0, Average_Finish=6.791044776119403",
+        "Circuit before target race: Circuit=Bahrain International Circuit, Previous_Entries=5, Previous_Wins=0, Previous_Podiums=1, Average_Finish=7.75",
+        "Last up to five previous entries: Recent_Races=5, Recent_Wins=0, Recent_Podiums=0, Recent_Points=31.0, Average_Finish=7.0",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  },
+  {
+    "id": "PRED002",
+    "driver": "Max Verstappen",
+    "race": "2022 Bahrain Grand Prix",
+    "probability": 0.8542365358573006,
+    "predicted_class": 1,
+    "actual_class": 0,
+    "actual_finish": 19,
+    "correct": false,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.239633584839474e-06,
+    "lime_r2": 0.8272252447876517,
+    "lime_local_probability": 0.549670468248809,
+    "lime_rules": [
+      {
+        "rule": "grid <= 7.00",
+        "weight": 0.4583906902140705
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.05596313186400892
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.0512280955848176
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.04746631866283288
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.03867621942389232
+      },
+      {
+        "rule": "driver_age <= 26.40",
+        "weight": -0.02658145939524307
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": 0.01235988700824767
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": 0.005303116496338238
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": 0.003811927701498696
+      }
+    ],
+    "bundle": {
+      "driver": "Max Verstappen",
+      "race": "2022 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 2.0,
+        "gap_to_pole_pct": 0.13582455442922026,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 24.5,
+        "is_home_race": 0.0
+      },
+      "probability": 0.8542365358573006,
+      "threshold": 0.5,
+      "predicted_class": "Podium",
+      "defaulted_fields": [],
+      "actual_finish": 19,
+      "positive_contributions": [
+        {
+          "feature": "grid",
+          "value": 2.0,
+          "contribution": 0.43736294124486674
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 0.13582455442922026,
+          "contribution": 0.11373619086825841
+        },
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.01720998506561443
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": 0.007899172457553618
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "driver_age",
+          "value": 24.5,
+          "contribution": -0.009196259468639027
+        },
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.004698481701677792
+        },
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": -0.0036219800510085064
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.0008791472781149424
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=141, Previous_Wins=20, Previous_Podiums=60, Previous_Points=1550.5, Average_Finish=4.247787610619471",
+        "Circuit before target race: Circuit=Bahrain International Circuit, Previous_Entries=8, Previous_Wins=0, Previous_Podiums=2, Average_Finish=3.5",
+        "Last up to five previous entries: Recent_Races=5, Recent_Wins=2, Recent_Podiums=5, Recent_Points=106.0, Average_Finish=1.6",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  },
+  {
+    "id": "PRED003",
+    "driver": "Max Verstappen",
+    "race": "2023 Bahrain Grand Prix",
+    "probability": 0.8985251395139122,
+    "predicted_class": 1,
+    "actual_class": 1,
+    "actual_finish": 1,
+    "correct": true,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.2393633294658386e-06,
+    "lime_r2": 0.827114494038689,
+    "lime_local_probability": 0.5498587277459481,
+    "lime_rules": [
+      {
+        "rule": "grid <= 7.00",
+        "weight": 0.45843650664261
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.05593433221629424
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.05121043613963713
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.0474494569788355
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.03863743975253564
+      },
+      {
+        "rule": "driver_age <= 26.40",
+        "weight": -0.026532687151343326
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": 0.012375652936832746
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": 0.005341206904667039
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": 0.003861530684744366
+      }
+    ],
+    "bundle": {
+      "driver": "Max Verstappen",
+      "race": "2023 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 1.0,
+        "gap_to_pole_pct": 0.0,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 25.4,
+        "is_home_race": 0.0
+      },
+      "probability": 0.8985251395139122,
+      "threshold": 0.5,
+      "predicted_class": "Podium",
+      "defaulted_fields": [],
+      "actual_finish": 1,
+      "positive_contributions": [
+        {
+          "feature": "grid",
+          "value": 1.0,
+          "contribution": 0.45223422488229287
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 0.0,
+          "contribution": 0.13329433749688008
+        },
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.016090934379203076
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": 0.008947143937401165
+        },
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": 0.0007022988299010535
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.0049661432940661145
+        },
+        {
+          "feature": "driver_age",
+          "value": 25.4,
+          "contribution": -0.003243470995927282
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.0009583001719647655
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=163, Previous_Wins=35, Previous_Podiums=77, Previous_Points=1983.5, Average_Finish=4.022388059701492",
+        "Circuit before target race: Circuit=Bahrain International Circuit, Previous_Entries=9, Previous_Wins=0, Previous_Podiums=2, Average_Finish=6.6",
+        "Last up to five previous entries: Recent_Races=5, Recent_Wins=4, Recent_Podiums=4, Recent_Points=108.0, Average_Finish=2.0",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  },
+  {
+    "id": "PRED004",
+    "driver": "Oscar Piastri",
+    "race": "2023 Bahrain Grand Prix",
+    "probability": 0.019174503651822352,
+    "predicted_class": 0,
+    "actual_class": 0,
+    "actual_finish": 20,
+    "correct": true,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.244432246918283e-06,
+    "lime_r2": 0.21453105389506677,
+    "lime_local_probability": 0.036115574176667664,
+    "lime_rules": [
+      {
+        "rule": "13.00 < grid <= 19.00",
+        "weight": -0.22643256665476835
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.05717831009363034
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.05501939937823093
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.05039758969221205
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.0415620951638296
+      },
+      {
+        "rule": "driver_age <= 26.40",
+        "weight": -0.024068199210346596
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": -0.003927970616048436
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": -0.0032802269441420083
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": -0.002949381424902936
+      }
+    ],
+    "bundle": {
+      "driver": "Oscar Piastri",
+      "race": "2023 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 18.0,
+        "gap_to_pole_pct": 2.6675435858563246,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 21.9,
+        "is_home_race": 0.0
+      },
+      "probability": 0.019174503651822352,
+      "threshold": 0.5,
+      "predicted_class": "Not Podium",
+      "defaulted_fields": [],
+      "actual_finish": 20,
+      "positive_contributions": [
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.0010962401971073633
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "grid",
+          "value": 18.0,
+          "contribution": -0.17240406015933105
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 2.6675435858563246,
+          "contribution": -0.03665711495249127
+        },
+        {
+          "feature": "driver_age",
+          "value": 21.9,
+          "contribution": -0.02619659542217505
+        },
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": -0.022947790338012055
+        },
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.013222913250421015
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.006914581021990216
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": -2.800919974106364e-06
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=0, Previous_Wins=0, Previous_Podiums=0, Previous_Points=0",
+        "Circuit before target race: no historical records",
+        "Last up to five previous entries: Recent_Races=0, Recent_Wins=0, Recent_Podiums=0, Recent_Points=0",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  },
+  {
+    "id": "PRED005",
+    "driver": "Carlos Sainz",
+    "race": "2024 Bahrain Grand Prix",
+    "probability": 0.7736049056269014,
+    "predicted_class": 1,
+    "actual_class": 1,
+    "actual_finish": 3,
+    "correct": true,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.2396221204544773e-06,
+    "lime_r2": 0.8260551625105012,
+    "lime_local_probability": 0.5686860013211308,
+    "lime_rules": [
+      {
+        "rule": "grid <= 7.00",
+        "weight": 0.4593889788811542
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.05542286942918998
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.050692057595749
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.04749154647561728
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.039272940391140924
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": 0.012017741157845157
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": 0.005163511655387952
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": 0.0036237786487516555
+      },
+      {
+        "rule": "26.40 < driver_age <= 29.60",
+        "weight": -0.001421742316161111
+      }
+    ],
+    "bundle": {
+      "driver": "Carlos Sainz",
+      "race": "2024 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 4.0,
+        "gap_to_pole_pct": 0.3835585711882583,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 29.5,
+        "is_home_race": 0.0
+      },
+      "probability": 0.7736049056269014,
+      "threshold": 0.5,
+      "predicted_class": "Podium",
+      "defaulted_fields": [],
+      "actual_finish": 3,
+      "positive_contributions": [
+        {
+          "feature": "grid",
+          "value": 4.0,
+          "contribution": 0.3675741748211749
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 0.3835585711882583,
+          "contribution": 0.08770383122513123
+        },
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.016208429679079473
+        },
+        {
+          "feature": "driver_age",
+          "value": 29.5,
+          "contribution": 0.00669862316847798
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": 0.005045488204806929
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": -0.0043400886059561114
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.0010785246218210887
+        },
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.0006311429529750967
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=185, Previous_Wins=2, Previous_Podiums=18, Previous_Points=941.5, Average_Finish=7.583892617449663",
+        "Circuit before target race: Circuit=Bahrain International Circuit, Previous_Entries=10, Previous_Wins=0, Previous_Podiums=1, Average_Finish=5.666666666666666",
+        "Last up to five previous entries: Recent_Races=5, Recent_Wins=0, Recent_Podiums=1, Recent_Points=43.0, Average_Finish=7.4",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  },
+  {
+    "id": "PRED006",
+    "driver": "Logan Sargeant",
+    "race": "2024 Bahrain Grand Prix",
+    "probability": 0.04860261186081659,
+    "predicted_class": 0,
+    "actual_class": 0,
+    "actual_finish": 20,
+    "correct": true,
+    "shap_base": 0.2964208750868628,
+    "shap_residual": 3.243722761059331e-06,
+    "lime_r2": 0.214461157379904,
+    "lime_local_probability": 0.03624778931081413,
+    "lime_rules": [
+      {
+        "rule": "13.00 < grid <= 19.00",
+        "weight": -0.2263953088049539
+      },
+      {
+        "rule": "prev_driver_wins <= 0.00",
+        "weight": -0.0571659502855362
+      },
+      {
+        "rule": "prev_driver_points <= 0.00",
+        "weight": -0.05500035388560311
+      },
+      {
+        "rule": "prev_constructor_wins <= 0.00",
+        "weight": -0.050387415190636206
+      },
+      {
+        "rule": "gap_to_pole_pct_missing=0",
+        "weight": -0.041537175711061795
+      },
+      {
+        "rule": "driver_age <= 26.40",
+        "weight": -0.024035224336771775
+      },
+      {
+        "rule": "is_home_race=0",
+        "weight": -0.003916682409134401
+      },
+      {
+        "rule": "prev_constructor_points <= 0.00",
+        "weight": -0.0032545834185160574
+      },
+      {
+        "rule": "gap_to_pole_pct <= 3.50",
+        "weight": -0.002916269791871464
+      }
+    ],
+    "bundle": {
+      "driver": "Logan Sargeant",
+      "race": "2024 Bahrain Grand Prix",
+      "feature_values": {
+        "grid": 18.0,
+        "gap_to_pole_pct": 1.8000336454887078,
+        "prev_driver_points": 0.0,
+        "prev_constructor_points": 0.0,
+        "prev_driver_wins": 0.0,
+        "prev_constructor_wins": 0.0,
+        "driver_age": 23.2,
+        "is_home_race": 0.0
+      },
+      "probability": 0.04860261186081659,
+      "threshold": 0.5,
+      "predicted_class": "Not Podium",
+      "defaulted_fields": [],
+      "actual_finish": 20,
+      "positive_contributions": [
+        {
+          "feature": "prev_constructor_points",
+          "value": 0.0,
+          "contribution": 0.001734811410487964
+        },
+        {
+          "feature": "is_home_race",
+          "value": 0.0,
+          "contribution": 7.785386378827752e-05
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "grid",
+          "value": 18.0,
+          "contribution": -0.17921849457102554
+        },
+        {
+          "feature": "prev_driver_points",
+          "value": 0.0,
+          "contribution": -0.0211385026716232
+        },
+        {
+          "feature": "driver_age",
+          "value": 23.2,
+          "contribution": -0.018157938115010666
+        },
+        {
+          "feature": "gap_to_pole_pct",
+          "value": 1.8000336454887078,
+          "contribution": -0.01372620870937169
+        },
+        {
+          "feature": "prev_constructor_wins",
+          "value": 0.0,
+          "contribution": -0.010934682614881695
+        },
+        {
+          "feature": "prev_driver_wins",
+          "value": 0.0,
+          "contribution": -0.006458345541170729
+        }
+      ],
+      "global_shap_findings": [
+        "grid: mean absolute SHAP contribution = 0.195880",
+        "prev_driver_points: mean absolute SHAP contribution = 0.046393",
+        "prev_constructor_wins: mean absolute SHAP contribution = 0.026056",
+        "gap_to_pole_pct: mean absolute SHAP contribution = 0.024705",
+        "prev_driver_wins: mean absolute SHAP contribution = 0.017760",
+        "prev_constructor_points: mean absolute SHAP contribution = 0.008565",
+        "driver_age: mean absolute SHAP contribution = 0.007069",
+        "is_home_race: mean absolute SHAP contribution = 0.001130"
+      ],
+      "pre_race_kg_facts": [
+        "Career before target race: Previous_Races=22, Previous_Wins=0, Previous_Podiums=0, Previous_Points=1.0, Average_Finish=14.999999999999998",
+        "Circuit before target race: Circuit=Bahrain International Circuit, Previous_Entries=1, Previous_Wins=0, Previous_Podiums=0, Average_Finish=12.0",
+        "Last up to five previous entries: Recent_Races=5, Recent_Wins=0, Recent_Podiums=0, Recent_Points=1.0, Average_Finish=13.8",
+        "Constructor season before target race: no historical records"
+      ],
+      "explanation_plot": null
+    }
+  }
+]
