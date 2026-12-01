@@ -1,0 +1,79 @@
+[
+  {
+    "id": "DIALOGUE001",
+    "turns": [
+      {
+        "message": "How many points did Hamilton score in 2021?",
+        "expected_template": "driver_season_summary",
+        "expected_driver_id": 1,
+        "expected_season": 2021
+      },
+      {
+        "message": "And in 2020?",
+        "expected_template": "driver_season_summary",
+        "expected_driver_id": 1,
+        "expected_season": 2020
+      },
+      {
+        "message": "What about Bottas?",
+        "expected_template": "driver_season_summary",
+        "expected_driver_id": 822,
+        "expected_season": 2020
+      }
+    ]
+  },
+  {
+    "id": "DIALOGUE002",
+    "turns": [
+      {
+        "message": "How many wins did Schumacher have in 2004?",
+        "expected_action": "clarification",
+        "expected_clarification": "ambiguous_entity"
+      }
+    ]
+  },
+  {
+    "id": "DIALOGUE003",
+    "turns": [
+      {
+        "message": "How many points did Hamilton score in 2021?",
+        "expected_template": "driver_season_summary",
+        "expected_driver_id": 1,
+        "expected_season": 2021
+      },
+      {
+        "message": "What is the capital of France?",
+        "expected_action": "out_of_scope",
+        "expected_no_retrieval": true,
+        "expected_cache_unchanged": true
+      },
+      {
+        "message": "And in 2020?",
+        "expected_template": "driver_season_summary",
+        "expected_driver_id": 1,
+        "expected_season": 2020
+      }
+    ]
+  },
+  {
+    "id": "DIALOGUE004",
+    "turns": [
+      {
+        "message": "How many points did Hamilton score in 1900?",
+        "expected_template": "driver_season_summary",
+        "expected_empty": true,
+        "expected_no_llm": true
+      }
+    ]
+  },
+  {
+    "id": "DIALOGUE005",
+    "turns": [
+      {
+        "message": "How many points did Hamilton score?",
+        "expected_action": "clarification",
+        "expected_clarification": "missing_entity"
+      }
+    ]
+  }
+]

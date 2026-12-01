@@ -91,28 +91,94 @@ def _merge_contributions(names, weights, raw):
                                 contribution=combined[n]) for n in FEATURE_NAMES]
 
 
+
 def _shap_values(model, z, reference, positive_index, predict):
     import shap
     from sklearn.ensemble import RandomForestClassifier
-    idx = np.random.default_rng(SEED).choice(len(reference), 200, replace=False)
+
+    idx = np.random.default_rng(SEED).choice(
+        len(reference), 200, replace=False
+    )
+
     bg = reference[idx]
-    masker = shap.maskers.Independent(bg, max_samples=200)
-    if isinstance(model, RandomForestClassifier):
-        explainer = shap.TreeExplainer(model, data=masker, feature_perturbation='interventional', model_output='probability')
-        explanation = explainer(z)
-        weights = np.asarray(explanation.values)[0, :, positive_index]
-        base = float(np.asarray(explanation.base_values)[0, positive_index])
-    else:
-        # Probability-space exact SHAP for a compatible binary sklearn estimator.
-        # This does not train or modify the estimator.
-        explanation = shap.explainers.Exact(predict, masker)(z, silent=True)
+
+    masker = shap.maskers.Independent(
+        bg, max_samples=200
+    )
+
+    target = float(predict(z)[0])
+    tolerance = 1e-5
+
+    def exact_values():
+        explanation = shap.explainers.Exact(
+            predict, masker
+        )(z, silent=True)
+
         weights = np.asarray(explanation.values)[0]
-        base = float(np.asarray(explanation.base_values).reshape(-1)[0])
-    if weights.shape != (z.shape[1],) or not np.isfinite(weights).all() or not np.isfinite(base):
-        raise ValueError('Unexpected SHAP output')
-    if not np.isclose(base + weights.sum(), predict(z)[0], atol=1e-5, rtol=0):
-        raise ValueError('SHAP local accuracy check failed')
+        base = float(
+            np.asarray(explanation.base_values).reshape(-1)[0]
+        )
+
+        return base, weights
+
+    def valid(base, weights):
+        return (
+            weights.shape == (z.shape[1],)
+            and np.isfinite(weights).all()
+            and np.isfinite(base)
+            and np.isclose(
+                base + weights.sum(),
+                target,
+                atol=tolerance,
+                rtol=0
+            )
+        )
+
+    if isinstance(model, RandomForestClassifier):
+
+        explainer = shap.TreeExplainer(
+            model,
+            data=masker,
+            feature_perturbation="interventional",
+            model_output="probability"
+        )
+
+        explanation = explainer(
+            z, check_additivity=False
+        )
+
+        weights = np.asarray(
+            explanation.values
+        )[0, :, positive_index]
+
+        base = float(
+            np.asarray(
+                explanation.base_values
+            )[0, positive_index]
+        )
+
+        if not valid(base, weights):
+            import warnings
+
+            warnings.warn(
+                "TreeSHAP local accuracy check failed. "
+                "Using Exact SHAP fallback.",
+                RuntimeWarning
+            )
+
+            base, weights = exact_values()
+
+    else:
+        base, weights = exact_values()
+
+    if not valid(base, weights):
+        raise ValueError(
+            "SHAP local accuracy check failed "
+            "after Exact SHAP calculation"
+        )
+
     return base, weights
+
 
 
 def _lime_values(z, reference, names, predict, num_samples):

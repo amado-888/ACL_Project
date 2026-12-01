@@ -292,6 +292,8 @@ def retrieve(
 
 
     scope = "Grand Prix results only (excludes sprint races)."
+    if template_name in {"driver_constructor_changes", "constructor_retirement_reasons", "driver_retirement_reasons"} and len(rows) == 100:
+        scope += " Result cap reached (100 rows); additional rows may exist."
     if template_name == "driver_constructor_changes":
         scope += " Constructor IDs can differ due to rebrands or temporary appearances; not necessarily permanent transfers."
     elif intent == Intent.PIT_STOPS_AND_STRATEGY:

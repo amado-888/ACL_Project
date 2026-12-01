@@ -3,6 +3,7 @@
 from pathlib import Path
 from functools import lru_cache
 import numpy as np
+import json
 from prediction.feature_builder import build_features
 
 import joblib
@@ -37,7 +38,18 @@ def load_model_artifacts():
     return model, preprocessor
 
 
-def predict_podium(values: dict, threshold: float = 0.5):
+def load_threshold():
+    path = MODEL_DIR / "prediction_config.json"
+    validate_artifact(path)
+    threshold = float(json.loads(path.read_text())["threshold"])
+    if not np.isfinite(threshold) or not 0 < threshold < 1:
+        raise ValueError("Invalid saved threshold")
+    return threshold
+
+
+def predict_podium(values: dict, threshold: float | None = None):
+    if threshold is None:
+        threshold = load_threshold()
 
     if not 0 < threshold < 1:
         raise ValueError("Threshold must be between 0 and 1")

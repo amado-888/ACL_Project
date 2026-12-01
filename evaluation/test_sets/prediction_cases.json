@@ -19,7 +19,7 @@
     "defaulted_fields": [],
     "actual_finish": 1,
     "actual_class": 1,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
   },
   {
     "id": "PRED002",
@@ -41,7 +41,7 @@
     "defaulted_fields": [],
     "actual_finish": 19,
     "actual_class": 0,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
   },
   {
     "id": "PRED003",
@@ -63,7 +63,7 @@
     "defaulted_fields": [],
     "actual_finish": 1,
     "actual_class": 1,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
   },
   {
     "id": "PRED004",
@@ -85,7 +85,7 @@
     "defaulted_fields": [],
     "actual_finish": 20,
     "actual_class": 0,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
   },
   {
     "id": "PRED005",
@@ -107,7 +107,7 @@
     "defaulted_fields": [],
     "actual_finish": 3,
     "actual_class": 1,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
   },
   {
     "id": "PRED006",
@@ -129,6 +129,28 @@
     "defaulted_fields": [],
     "actual_finish": 20,
     "actual_class": 0,
-    "prediction_status": "pending_original_model"
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED007",
+    "driver_id": 1,
+    "race_id": 1020,
+    "constructor_id": 131,
+    "driver": "Lewis Hamilton",
+    "race": "2019 German Grand Prix",
+    "feature_values": {
+      "grid": 1,
+      "gap_to_pole_pct": 0.0,
+      "prev_driver_points": 223.0,
+      "prev_constructor_points": 407.0,
+      "prev_driver_wins": 7,
+      "prev_constructor_wins": 9,
+      "driver_age": 34.6,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 9,
+    "actual_class": 0,
+    "split": "validation era diagnostic (2019)"
   }
 ]

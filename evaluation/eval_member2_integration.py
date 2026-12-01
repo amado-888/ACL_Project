@@ -122,7 +122,11 @@ def check_prediction_cases(data):
         classes.add(c["actual_class"])
         frame,_ = build_features(v["feature_values"],strict_standings=True)
         assert frame.shape == (1,8) and list(frame.columns) == FEATURE_NAMES
-        assert all(v["feature_values"][k] == 0 for k in FEATURE_NAMES if k.startswith("prev_"))
+        if c["id"] == "PRED007":
+            assert v["feature_values"]["prev_driver_points"] == 223
+            assert v["feature_values"]["prev_constructor_points"] == 407
+        else:
+            assert all(v["feature_values"][k] == 0 for k in FEATURE_NAMES if k.startswith("prev_"))
         print(f"  {c['id']} prepared; actual finish P{c['actual_finish']} (not a prediction)")
     assert len(cases) >= 5 and classes == {0,1}
     return cases
@@ -227,7 +231,7 @@ def main():
         check("live Neo4j integration",lambda:check_live(args.data))
     else:
         print("SKIP live Neo4j integration (use --live)")
-    print("Member 2 integration checks passed. Real model/SHAP/LIME evaluation still pending.")
+    print("Member 2 integration checks passed. Run live prediction evaluation separately.")
 
 if __name__ == "__main__":
     main()

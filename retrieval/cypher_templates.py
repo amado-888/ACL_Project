@@ -169,6 +169,7 @@ CYPHER_TEMPLATES = {
                     ELSE 0
                 END) AS Podiums
             ORDER BY Points DESC, Constructor ASC
+            LIMIT 2
         """
 
     },
@@ -353,6 +354,7 @@ CYPHER_TEMPLATES = {
             ORDER BY Driver ASC,
                     Previous_Constructor ASC,
                     New_Constructor ASC
+            LIMIT 100
         """
 
 
@@ -406,6 +408,7 @@ CYPHER_TEMPLATES = {
                 COUNT(res) AS Occurrences
 
             ORDER BY Occurrences DESC, Reason ASC
+            LIMIT 100
         """
 
 
@@ -429,31 +432,36 @@ CYPHER_TEMPLATES[Intent.HEAD_TO_HEAD].update({
         WHERE d.driverId IN [$driver1Id,$driver2Id]
         RETURN d.forename + ' ' + d.surname AS Driver, SUM(res.points) AS Points, SUM(CASE WHEN res.position=1 THEN 1 ELSE 0 END) AS Wins, SUM(CASE WHEN res.position IN [1,2,3] THEN 1 ELSE 0 END) AS Podiums
         ORDER BY Points DESC, Driver ASC
-    """,
+            LIMIT 2
+        """,
     'driver_race_comparison': """
         MATCH (d:Driver)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race {raceId: $raceId})
         WHERE d.driverId IN [$driver1Id,$driver2Id]
         RETURN d.forename + ' ' + d.surname AS Driver, res.grid AS Starting_Position, res.position AS Finishing_Position, res.points AS Points
         ORDER BY res.positionOrder ASC, Driver ASC
-    """,
+            LIMIT 10
+        """,
 })
 
 CYPHER_TEMPLATES[Intent.RACE_AND_CIRCUIT_FACTS].update({
     'race_venue': """
         MATCH p = (r:Race {raceId: $raceId})-[:AT_CIRCUIT]->(c:Circuit)
         RETURN r.name AS Race, r.year AS Season, c.circuit_name AS Circuit, c.circuit_country AS Country, p
-    """,
+            LIMIT 1
+        """,
     'driver_race_result': """
         MATCH p = (d:Driver {driverId: $driverId})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race {raceId: $raceId})
         RETURN d.forename + ' ' + d.surname AS Driver, res.position AS Finishing_Position, res.positionText AS Position_Text, res.points AS Points, p
-    """,
+            LIMIT 10
+        """,
 })
 
 CYPHER_TEMPLATES[Intent.QUALIFYING_AND_GRID].update({
     'driver_race_qualifying': """
         MATCH p = (d:Driver {driverId: $driverId})<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(r:Race {raceId: $raceId})
         RETURN d.forename + ' ' + d.surname AS Driver, q.position AS Qualifying_Position, p
-    """,
+            LIMIT 10
+        """,
 })
 
 CYPHER_TEMPLATES[Intent.PIT_STOPS_AND_STRATEGY].update({
@@ -479,7 +487,8 @@ CYPHER_TEMPLATES[Intent.RETIREMENTS_AND_DNFS].update({
         WHERE res.positionText = 'R'
         RETURN d.forename + ' ' + d.surname AS Driver, st.status AS Reason, COUNT(res) AS Occurrences
         ORDER BY Occurrences DESC, Reason ASC
-    """,
+            LIMIT 100
+        """,
 })
 
 def select_template(intent: Intent, question: str, entities=None) -> str:

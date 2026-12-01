@@ -34,16 +34,31 @@ def smoke():
 
 def live():
     from retrieval.prediction_context import get_prediction_context
+    from prediction.historical_features import historical_inputs, historical_outcome
+    from dataclasses import replace
+    import matplotlib.pyplot as plt
     from prediction.predictor import load_model_artifacts
     from prediction.explainer import load_reference, load_global_findings
     load_model_artifacts(); load_reference(); load_global_findings()
     cases = json.loads((Path(__file__).parent / 'test_sets' / 'prediction_cases.json').read_text())
     rows = []
     for case in cases:
+        inputs = historical_inputs(case['driver_id'], case['race_id'])
+        if inputs['constructor_id'] != case['constructor_id'] or inputs['driver'] != case['driver'] or inputs['race'] != case['race']:
+            raise ValueError(f"Identity mismatch: {case['id']}")
+        for key, expected in case['feature_values'].items():
+            actual = inputs['feature_values'][key]
+            if not (actual is None if expected is None else actual is not None and np.isclose(actual, expected, atol=1e-9, rtol=0)):
+                raise ValueError(f"Feature mismatch: {case['id']} {key}")
         context = get_prediction_context(case['driver_id'], case['constructor_id'], case['race_id'])
-        bundle, e = predict_with_explanations(case['driver'], case['race'], case['feature_values'], context, actual_finish=case['actual_finish'])
+        bundle, e = predict_with_explanations(case['driver'], case['race'], inputs['feature_values'], context)
+        outcome = historical_outcome(case['driver_id'], case['race_id'])
+        if outcome != {k: case[k] for k in ('actual_finish', 'actual_class')}:
+            raise ValueError(f"Outcome mismatch: {case['id']}")
+        bundle = replace(bundle, actual_finish=outcome['actual_finish'])
+        plt.close(e.plot)
         predicted = int(bundle.predicted_class == 'Podium')
-        row = dict(id=case['id'], driver=case['driver'], race=case['race'], probability=bundle.probability,
+        row = dict(id=case['id'], split=case.get('split', 'unspecified'), driver=case['driver'], race=case['race'], probability=bundle.probability,
                    predicted_class=predicted, actual_class=case['actual_class'], actual_finish=case['actual_finish'],
                    correct=predicted == case['actual_class'], shap_base=e.base_probability,
                    shap_residual=e.probability-e.base_probability-sum(c.contribution for c in e.contributions),
