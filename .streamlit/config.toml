@@ -1,0 +1,66 @@
+# Theme for the F1 Graph-RAG assistant (Member 4).
+# Based on Streamlit's shadcn-dual template, with an F1-red accent.
+# Light and dark both defined, so the appearance toggle in Settings keeps working.
+
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 15
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+paddingTop = "1.5rem"
+
+[theme.light]
+primaryColor = "#D10500"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F6F7"
+codeBackgroundColor = "#F4F4F5"
+textColor = "#15151E"
+linkColor = "#B00400"
+borderColor = "#E4E4E7"
+codeTextColor = "#15151E"
+grayColor = "#71717A"
+redColor = "#D10500"
+dataframeBorderColor = "#E4E4E7"
+dataframeHeaderBackgroundColor = "#F6F6F7"
+
+[theme.dark]
+primaryColor = "#E10600"
+backgroundColor = "#0F0F14"
+secondaryBackgroundColor = "#1B1B23"
+codeBackgroundColor = "#24242E"
+textColor = "#F4F4F5"
+linkColor = "#FF6B66"
+borderColor = "#2E2E38"
+codeTextColor = "#E4E4E7"
+grayColor = "#A1A1AA"
+redColor = "#FF5A54"
+dataframeBorderColor = "#2E2E38"
+dataframeHeaderBackgroundColor = "#1B1B23"
+dataframeHeaderTextColor = "#F4F4F5"
+
+[theme.light.sidebar]
+backgroundColor = "#F6F6F7"
+secondaryBackgroundColor = "#ECECEF"
+codeBackgroundColor = "#E4E4E7"
+textColor = "#15151E"
+borderColor = "#E4E4E7"
+primaryColor = "#D10500"
+linkColor = "#B00400"
+dataframeHeaderBackgroundColor = "#ECECEF"
+dataframeBorderColor = "#E4E4E7"
+
+[theme.dark.sidebar]
+backgroundColor = "#09090D"
+secondaryBackgroundColor = "#1B1B23"
+codeBackgroundColor = "#24242E"
+textColor = "#F4F4F5"
+borderColor = "#2E2E38"
+primaryColor = "#E10600"
+linkColor = "#FF6B66"
+dataframeHeaderBackgroundColor = "#1B1B23"
+dataframeBorderColor = "#2E2E38"
