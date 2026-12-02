@@ -1,0 +1,156 @@
+[
+  {
+    "id": "PRED001",
+    "driver_id": 844,
+    "race_id": 1074,
+    "constructor_id": 6,
+    "driver": "Charles Leclerc",
+    "race": "2022 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 1,
+      "gap_to_pole_pct": 0.0,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 24.4,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 1,
+    "actual_class": 1,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED002",
+    "driver_id": 830,
+    "race_id": 1074,
+    "constructor_id": 9,
+    "driver": "Max Verstappen",
+    "race": "2022 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 2,
+      "gap_to_pole_pct": 0.13582455442922026,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 24.5,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 19,
+    "actual_class": 0,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED003",
+    "driver_id": 830,
+    "race_id": 1098,
+    "constructor_id": 9,
+    "driver": "Max Verstappen",
+    "race": "2023 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 1,
+      "gap_to_pole_pct": 0.0,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 25.4,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 1,
+    "actual_class": 1,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED004",
+    "driver_id": 857,
+    "race_id": 1098,
+    "constructor_id": 1,
+    "driver": "Oscar Piastri",
+    "race": "2023 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 18,
+      "gap_to_pole_pct": 2.6675435858563246,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 21.9,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 20,
+    "actual_class": 0,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED005",
+    "driver_id": 832,
+    "race_id": 1121,
+    "constructor_id": 6,
+    "driver": "Carlos Sainz",
+    "race": "2024 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 4,
+      "gap_to_pole_pct": 0.3835585711882583,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 29.5,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 3,
+    "actual_class": 1,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED006",
+    "driver_id": 858,
+    "race_id": 1121,
+    "constructor_id": 3,
+    "driver": "Logan Sargeant",
+    "race": "2024 Bahrain Grand Prix",
+    "feature_values": {
+      "grid": 18,
+      "gap_to_pole_pct": 1.8000336454887078,
+      "prev_driver_points": 0.0,
+      "prev_constructor_points": 0.0,
+      "prev_driver_wins": 0,
+      "prev_constructor_wins": 0,
+      "driver_age": 23.2,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 20,
+    "actual_class": 0,
+    "split": "test era (2022 onward)"
+  },
+  {
+    "id": "PRED007",
+    "driver_id": 1,
+    "race_id": 1020,
+    "constructor_id": 131,
+    "driver": "Lewis Hamilton",
+    "race": "2019 German Grand Prix",
+    "feature_values": {
+      "grid": 1,
+      "gap_to_pole_pct": 0.0,
+      "prev_driver_points": 223.0,
+      "prev_constructor_points": 407.0,
+      "prev_driver_wins": 7,
+      "prev_constructor_wins": 9,
+      "driver_age": 34.6,
+      "is_home_race": 0
+    },
+    "defaulted_fields": [],
+    "actual_finish": 9,
+    "actual_class": 0,
+    "split": "validation era diagnostic (2019)"
+  }
+]
