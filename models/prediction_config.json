@@ -1,0 +1,16 @@
+{
+  "threshold": 0.5,
+  "threshold_source": "MS1 notebook uses P(podium) >= 0.5 in local case selection; no alternative threshold identified",
+  "model": "Reproduced MS1 full-history RandomForestClassifier",
+  "sklearn_version": "1.6.1",
+  "original_global_shap_top3": [
+    "grid",
+    "gap_to_pole_pct",
+    "prev_driver_points"
+  ],
+  "reproduced_global_shap_top3": [
+    "grid",
+    "prev_driver_points",
+    "prev_constructor_wins"
+  ]
+}

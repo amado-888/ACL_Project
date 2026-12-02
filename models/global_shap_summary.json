@@ -1,0 +1,10 @@
+[
+  "grid: mean absolute SHAP contribution = 0.175005",
+  "gap_to_pole_pct: mean absolute SHAP contribution = 0.047113",
+  "prev_driver_points: mean absolute SHAP contribution = 0.039022",
+  "prev_constructor_wins: mean absolute SHAP contribution = 0.029548",
+  "prev_driver_wins: mean absolute SHAP contribution = 0.015140",
+  "driver_age: mean absolute SHAP contribution = 0.011632",
+  "prev_constructor_points: mean absolute SHAP contribution = 0.008388",
+  "is_home_race: mean absolute SHAP contribution = 0.001433"
+]
