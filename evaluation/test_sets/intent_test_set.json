@@ -1,0 +1,302 @@
+[
+    {
+        "id": 1,
+        "question": "How many race wins did Sebastian Vettel collect in 2013?",
+        "expected_intent": "driver_performance",
+        "sub_type": "season_wins"
+    },
+    {
+        "id": 2,
+        "question": "What was Fernando Alonso's mean finishing spot at Suzuka?",
+        "expected_intent": "driver_performance",
+        "sub_type": "circuit_avg_finish"
+    },
+    {
+        "id": 3,
+        "question": "How many Grand Prix starts has Kimi Raikkonen accumulated over his entire F1 career?",
+        "expected_intent": "driver_performance",
+        "sub_type": "career_starts"
+    },
+    {
+        "id": 4,
+        "question": "How many top-three finishes did Valtteri Bottas manage during the 2020 campaign?",
+        "expected_intent": "driver_performance",
+        "sub_type": "season_podiums"
+    },
+    {
+        "id": 5,
+        "question": "Give me Carlos Sainz's total points tally for 2023.",
+        "expected_intent": "driver_performance",
+        "sub_type": "season_points"
+    },
+    {
+        "id": 6,
+        "question": "How many points did Red Bull accumulate across the 2023 season?",
+        "expected_intent": "constructor_performance",
+        "sub_type": "season_points"
+    },
+    {
+        "id": 7,
+        "question": "What percentage of races did Mercedes manage to finish between 2016 and 2020?",
+        "expected_intent": "constructor_performance",
+        "sub_type": "reliability_rate"
+    },
+    {
+        "id": 8,
+        "question": "How many race victories did McLaren claim in 2008?",
+        "expected_intent": "constructor_performance",
+        "sub_type": "season_wins"
+    },
+    {
+        "id": 9,
+        "question": "How often did Ferrari pull off a one-two result in 2004?",
+        "expected_intent": "constructor_performance",
+        "sub_type": "one_two_finishes"
+    },
+    {
+        "id": 10,
+        "question": "What was Aston Martin's average finishing position throughout 2023?",
+        "expected_intent": "constructor_performance",
+        "sub_type": "season_avg_finish"
+    },
+    {
+        "id": 11,
+        "question": "Between Lewis Hamilton and Nico Rosberg at Mercedes, who crossed the line ahead more often?",
+        "expected_intent": "head_to_head",
+        "sub_type": "teammate_finish_count"
+    },
+    {
+        "id": 12,
+        "question": "Compare George Russell and Lewis Hamilton across their shared races in 2022.",
+        "expected_intent": "head_to_head",
+        "sub_type": "shared_races_summary"
+    },
+    {
+        "id": 13,
+        "question": "Charles Leclerc versus Carlos Sainz: who outscored the other at Ferrari in 2021?",
+        "expected_intent": "head_to_head",
+        "sub_type": "teammate_points"
+    },
+    {
+        "id": 14,
+        "question": "Did Max Verstappen outperform Sergio Perez during the 2023 season?",
+        "expected_intent": "head_to_head",
+        "sub_type": "season_teammate_duel"
+    },
+    {
+        "id": 15,
+        "question": "Who had the upper hand in race finishes, Fernando Alonso or Jenson Button at McLaren?",
+        "expected_intent": "head_to_head",
+        "sub_type": "paraphrase_duel"
+    },
+    {
+        "id": 16,
+        "question": "Who took the checkered flag at the 2021 Italian Grand Prix?",
+        "expected_intent": "race_and_circuit_facts",
+        "sub_type": "race_winner"
+    },
+    {
+        "id": 17,
+        "question": "Which three drivers stood on the podium at the 2022 British Grand Prix?",
+        "expected_intent": "race_and_circuit_facts",
+        "sub_type": "race_podium"
+    },
+    {
+        "id": 18,
+        "question": "In which country is the Interlagos track situated?",
+        "expected_intent": "race_and_circuit_facts",
+        "sub_type": "circuit_country"
+    },
+    {
+        "id": 19,
+        "question": "How many times has Spa-Francorchamps hosted a Formula 1 Grand Prix?",
+        "expected_intent": "race_and_circuit_facts",
+        "sub_type": "circuit_race_count"
+    },
+    {
+        "id": 20,
+        "question": "What city is Circuit Gilles Villeneuve located in?",
+        "expected_intent": "race_and_circuit_facts",
+        "sub_type": "circuit_city"
+    },
+    {
+        "id": 21,
+        "question": "How many pole positions did Ayrton Senna secure in his career?",
+        "expected_intent": "qualifying_and_grid",
+        "sub_type": "career_poles"
+    },
+    {
+        "id": 22,
+        "question": "Who climbed the most positions from their starting slot at the 2022 Belgian Grand Prix?",
+        "expected_intent": "qualifying_and_grid",
+        "sub_type": "grid_vs_finish_gain"
+    },
+    {
+        "id": 23,
+        "question": "How many times did Pierre Gasly reach Q3 in 2021?",
+        "expected_intent": "qualifying_and_grid",
+        "sub_type": "q3_appearances"
+    },
+    {
+        "id": 24,
+        "question": "Who locked out the front row for the 2023 Monaco Grand Prix?",
+        "expected_intent": "qualifying_and_grid",
+        "sub_type": "front_row"
+    },
+    {
+        "id": 25,
+        "question": "What was Oscar Piastri's average starting grid slot in 2023?",
+        "expected_intent": "qualifying_and_grid",
+        "sub_type": "avg_grid_position"
+    },
+    {
+        "id": 26,
+        "question": "Which driver had the shortest pit stop at the 2022 Dutch Grand Prix?",
+        "expected_intent": "pit_stops_and_strategy",
+        "sub_type": "fastest_pit_stop"
+    },
+    {
+        "id": 27,
+        "question": "On average, how many pit stops did drivers make at the 2023 Bahrain Grand Prix?",
+        "expected_intent": "pit_stops_and_strategy",
+        "sub_type": "avg_stops_per_race"
+    },
+    {
+        "id": 28,
+        "question": "How many times did Sergio Perez come into the pits during the 2023 Monaco Grand Prix?",
+        "expected_intent": "pit_stops_and_strategy",
+        "sub_type": "driver_stop_count"
+    },
+    {
+        "id": 29,
+        "question": "Which race in 2021 saw the highest number of total pit stops?",
+        "expected_intent": "pit_stops_and_strategy",
+        "sub_type": "race_total_stops"
+    },
+    {
+        "id": 30,
+        "question": "What was the quickest pit lane stop duration recorded at the 2023 British Grand Prix?",
+        "expected_intent": "pit_stops_and_strategy",
+        "sub_type": "pit_duration"
+    },
+    {
+        "id": 31,
+        "question": "Who moved to a different constructor between the 2022 and 2023 seasons?",
+        "expected_intent": "season_and_history",
+        "sub_type": "team_transfers"
+    },
+    {
+        "id": 32,
+        "question": "Who topped the drivers' championship standings at the end of 2016?",
+        "expected_intent": "season_and_history",
+        "sub_type": "wdc_leader"
+    },
+    {
+        "id": 33,
+        "question": "List all the drivers who competed in the 2012 Formula 1 season.",
+        "expected_intent": "season_and_history",
+        "sub_type": "season_roster"
+    },
+    {
+        "id": 34,
+        "question": "Which team clinched the Constructors' Championship title in 2009?",
+        "expected_intent": "season_and_history",
+        "sub_type": "wcc_winner"
+    },
+    {
+        "id": 35,
+        "question": "Which drivers switched outfits heading from 2018 into 2019?",
+        "expected_intent": "season_and_history",
+        "sub_type": "paraphrase_transfers"
+    },
+    {
+        "id": 36,
+        "question": "How many races did Daniel Ricciardo fail to finish in 2018?",
+        "expected_intent": "retirements_and_dnfs",
+        "sub_type": "driver_dnfs"
+    },
+    {
+        "id": 37,
+        "question": "What caused the most retirements across the 2020 Formula 1 season?",
+        "expected_intent": "retirements_and_dnfs",
+        "sub_type": "retirement_causes"
+    },
+    {
+        "id": 38,
+        "question": "How many engine failures did Alpine experience in 2022?",
+        "expected_intent": "retirements_and_dnfs",
+        "sub_type": "mechanical_failures"
+    },
+    {
+        "id": 39,
+        "question": "Which drivers were involved in crashes or collisions at the 2021 Hungarian Grand Prix?",
+        "expected_intent": "retirements_and_dnfs",
+        "sub_type": "race_collisions"
+    },
+    {
+        "id": 40,
+        "question": "How many times was Kevin Magnussen disqualified or not classified in his career?",
+        "expected_intent": "retirements_and_dnfs",
+        "sub_type": "dsq_and_nc"
+    },
+    {
+        "id": 41,
+        "question": "Can Charles Leclerc finish on the podium if he starts P2 at the 2024 Monaco Grand Prix?",
+        "expected_intent": "podium_prediction",
+        "sub_type": "podium_with_grid"
+    },
+    {
+        "id": 42,
+        "question": "Estimate Max Verstappen's odds of a top-three result at the 2024 Austrian Grand Prix.",
+        "expected_intent": "podium_prediction",
+        "sub_type": "podium_odds"
+    },
+    {
+        "id": 43,
+        "question": "What are the chances of Oscar Piastri making the podium from fourth on the grid in Hungary 2024?",
+        "expected_intent": "podium_prediction",
+        "sub_type": "podium_chances"
+    },
+    {
+        "id": 44,
+        "question": "Suppose Lewis Hamilton qualifies P6 at Silverstone 2024, how likely is he to reach the podium?",
+        "expected_intent": "podium_prediction",
+        "sub_type": "hypothetical_podium"
+    },
+    {
+        "id": 45,
+        "question": "Forecast whether George Russell will land on the podium at the 2024 Canadian Grand Prix starting P1.",
+        "expected_intent": "podium_prediction",
+        "sub_type": "podium_forecast"
+    },
+    {
+        "id": 46,
+        "question": "How much is Max Verstappen paid per year under his Red Bull contract?",
+        "expected_intent": "out_of_scope",
+        "sub_type": "driver_salary"
+    },
+    {
+        "id": 47,
+        "question": "Will it rain during tomorrow's Grand Prix weekend?",
+        "expected_intent": "out_of_scope",
+        "sub_type": "weather_forecast"
+    },
+    {
+        "id": 48,
+        "question": "Which tyre compound lasted the longest in the 2023 Singapore Grand Prix?",
+        "expected_intent": "out_of_scope",
+        "sub_type": "tyre_compounds"
+    },
+    {
+        "id": 49,
+        "question": "What did Fernando Alonso say over the team radio in Baku?",
+        "expected_intent": "out_of_scope",
+        "sub_type": "team_radio"
+    },
+    {
+        "id": 50,
+        "question": "Who won the 2022 FIFA World Cup final?",
+        "expected_intent": "out_of_scope",
+        "sub_type": "non_f1_sports"
+    }
+]

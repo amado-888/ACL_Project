@@ -1,0 +1,1037 @@
+{
+  "rule_based": {
+    "classifier": "rule_based",
+    "total": 50,
+    "correct": 34,
+    "rephrased": 0,
+    "strict_accuracy": 0.68,
+    "answered_accuracy": 0.68,
+    "per_intent": {
+      "driver_performance": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "constructor_performance": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "head_to_head": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "race_and_circuit_facts": {
+        "correct": 3,
+        "total": 5,
+        "accuracy": 0.6
+      },
+      "qualifying_and_grid": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "pit_stops_and_strategy": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "season_and_history": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "retirements_and_dnfs": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "podium_prediction": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "out_of_scope": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      }
+    },
+    "confusion_matrix": {
+      "driver_performance": {
+        "driver_performance": 2,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 3
+      },
+      "constructor_performance": {
+        "driver_performance": 0,
+        "constructor_performance": 5,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 0
+      },
+      "head_to_head": {
+        "driver_performance": 0,
+        "constructor_performance": 2,
+        "head_to_head": 2,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 1
+      },
+      "race_and_circuit_facts": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 3,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 2
+      },
+      "qualifying_and_grid": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 4,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 1
+      },
+      "pit_stops_and_strategy": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 4,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 1
+      },
+      "season_and_history": {
+        "driver_performance": 0,
+        "constructor_performance": 1,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 2,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 2
+      },
+      "retirements_and_dnfs": {
+        "driver_performance": 1,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 4,
+        "podium_prediction": 0,
+        "out_of_scope": 0
+      },
+      "podium_prediction": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 4,
+        "out_of_scope": 1
+      },
+      "out_of_scope": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 1,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 4
+      }
+    },
+    "errors": [
+      {
+        "id": 2,
+        "question": "What was Fernando Alonso's mean finishing spot at Suzuka?",
+        "expected": "driver_performance",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 3,
+        "question": "How many Grand Prix starts has Kimi Raikkonen accumulated over his entire F1 career?",
+        "expected": "driver_performance",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 4,
+        "question": "How many top-three finishes did Valtteri Bottas manage during the 2020 campaign?",
+        "expected": "driver_performance",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 11,
+        "question": "Between Lewis Hamilton and Nico Rosberg at Mercedes, who crossed the line ahead more often?",
+        "expected": "head_to_head",
+        "predicted": "constructor_performance",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 14,
+        "question": "Did Max Verstappen outperform Sergio Perez during the 2023 season?",
+        "expected": "head_to_head",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 15,
+        "question": "Who had the upper hand in race finishes, Fernando Alonso or Jenson Button at McLaren?",
+        "expected": "head_to_head",
+        "predicted": "constructor_performance",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 16,
+        "question": "Who took the checkered flag at the 2021 Italian Grand Prix?",
+        "expected": "race_and_circuit_facts",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 19,
+        "question": "How many times has Spa-Francorchamps hosted a Formula 1 Grand Prix?",
+        "expected": "race_and_circuit_facts",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 22,
+        "question": "Who climbed the most positions from their starting slot at the 2022 Belgian Grand Prix?",
+        "expected": "qualifying_and_grid",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 28,
+        "question": "How many times did Sergio Perez come into the pits during the 2023 Monaco Grand Prix?",
+        "expected": "pit_stops_and_strategy",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 31,
+        "question": "Who moved to a different constructor between the 2022 and 2023 seasons?",
+        "expected": "season_and_history",
+        "predicted": "constructor_performance",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 33,
+        "question": "List all the drivers who competed in the 2012 Formula 1 season.",
+        "expected": "season_and_history",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 35,
+        "question": "Which drivers switched outfits heading from 2018 into 2019?",
+        "expected": "season_and_history",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 36,
+        "question": "How many races did Daniel Ricciardo fail to finish in 2018?",
+        "expected": "retirements_and_dnfs",
+        "predicted": "driver_performance",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 43,
+        "question": "What are the chances of Oscar Piastri making the podium from fourth on the grid in Hungary 2024?",
+        "expected": "podium_prediction",
+        "predicted": "out_of_scope",
+        "confidence": null,
+        "top_scores": null
+      },
+      {
+        "id": 50,
+        "question": "Who won the 2022 FIFA World Cup final?",
+        "expected": "out_of_scope",
+        "predicted": "race_and_circuit_facts",
+        "confidence": null,
+        "top_scores": null
+      }
+    ],
+    "total_inference_ms": 5.21,
+    "avg_latency_ms": 0.104
+  },
+  "neural_embedding": {
+    "classifier": "neural_embedding",
+    "total": 50,
+    "correct": 25,
+    "rephrased": 16,
+    "strict_accuracy": 0.5,
+    "answered_accuracy": 0.7353,
+    "per_intent": {
+      "driver_performance": {
+        "correct": 1,
+        "total": 5,
+        "accuracy": 0.2
+      },
+      "constructor_performance": {
+        "correct": 1,
+        "total": 5,
+        "accuracy": 0.2
+      },
+      "head_to_head": {
+        "correct": 1,
+        "total": 5,
+        "accuracy": 0.2
+      },
+      "race_and_circuit_facts": {
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "qualifying_and_grid": {
+        "correct": 0,
+        "total": 5,
+        "accuracy": 0.0
+      },
+      "pit_stops_and_strategy": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "season_and_history": {
+        "correct": 3,
+        "total": 5,
+        "accuracy": 0.6
+      },
+      "retirements_and_dnfs": {
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "podium_prediction": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "out_of_scope": {
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      }
+    },
+    "confusion_matrix": {
+      "driver_performance": {
+        "driver_performance": 1,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 2,
+        "out_of_scope": 0,
+        "rephrase": 2
+      },
+      "constructor_performance": {
+        "driver_performance": 1,
+        "constructor_performance": 1,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 3
+      },
+      "head_to_head": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 1,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 1,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 1,
+        "out_of_scope": 0,
+        "rephrase": 2
+      },
+      "race_and_circuit_facts": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 5,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 0
+      },
+      "qualifying_and_grid": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 1,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 1,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 3
+      },
+      "pit_stops_and_strategy": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 4,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 1
+      },
+      "season_and_history": {
+        "driver_performance": 1,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 3,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 1
+      },
+      "retirements_and_dnfs": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 2,
+        "podium_prediction": 0,
+        "out_of_scope": 0,
+        "rephrase": 3
+      },
+      "podium_prediction": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 0,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 4,
+        "out_of_scope": 0,
+        "rephrase": 1
+      },
+      "out_of_scope": {
+        "driver_performance": 0,
+        "constructor_performance": 0,
+        "head_to_head": 0,
+        "race_and_circuit_facts": 0,
+        "qualifying_and_grid": 0,
+        "pit_stops_and_strategy": 0,
+        "season_and_history": 1,
+        "retirements_and_dnfs": 0,
+        "podium_prediction": 0,
+        "out_of_scope": 4,
+        "rephrase": 0
+      }
+    },
+    "errors": [
+      {
+        "id": 1,
+        "question": "How many race wins did Sebastian Vettel collect in 2013?",
+        "expected": "driver_performance",
+        "predicted": "rephrase",
+        "confidence": 0.5977,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.598
+          ],
+          [
+            "retirements_and_dnfs",
+            0.595
+          ],
+          [
+            "head_to_head",
+            0.57
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "question": "What was Fernando Alonso's mean finishing spot at Suzuka?",
+        "expected": "driver_performance",
+        "predicted": "podium_prediction",
+        "confidence": 0.6152,
+        "top_scores": [
+          [
+            "podium_prediction",
+            0.615
+          ],
+          [
+            "pit_stops_and_strategy",
+            0.588
+          ],
+          [
+            "race_and_circuit_facts",
+            0.579
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "question": "How many top-three finishes did Valtteri Bottas manage during the 2020 campaign?",
+        "expected": "driver_performance",
+        "predicted": "rephrase",
+        "confidence": 0.459,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.459
+          ],
+          [
+            "race_and_circuit_facts",
+            0.445
+          ],
+          [
+            "retirements_and_dnfs",
+            0.421
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "question": "Give me Carlos Sainz's total points tally for 2023.",
+        "expected": "driver_performance",
+        "predicted": "podium_prediction",
+        "confidence": 0.6598,
+        "top_scores": [
+          [
+            "podium_prediction",
+            0.66
+          ],
+          [
+            "driver_performance",
+            0.493
+          ],
+          [
+            "constructor_performance",
+            0.438
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "question": "How many points did Red Bull accumulate across the 2023 season?",
+        "expected": "constructor_performance",
+        "predicted": "rephrase",
+        "confidence": 0.4865,
+        "top_scores": [
+          [
+            "head_to_head",
+            0.487
+          ],
+          [
+            "season_and_history",
+            0.474
+          ],
+          [
+            "driver_performance",
+            0.453
+          ]
+        ]
+      },
+      {
+        "id": 7,
+        "question": "What percentage of races did Mercedes manage to finish between 2016 and 2020?",
+        "expected": "constructor_performance",
+        "predicted": "rephrase",
+        "confidence": 0.6438,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.644
+          ],
+          [
+            "driver_performance",
+            0.639
+          ],
+          [
+            "constructor_performance",
+            0.616
+          ]
+        ]
+      },
+      {
+        "id": 9,
+        "question": "How often did Ferrari pull off a one-two result in 2004?",
+        "expected": "constructor_performance",
+        "predicted": "rephrase",
+        "confidence": 0.5892,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.589
+          ],
+          [
+            "head_to_head",
+            0.582
+          ],
+          [
+            "constructor_performance",
+            0.549
+          ]
+        ]
+      },
+      {
+        "id": 10,
+        "question": "What was Aston Martin's average finishing position throughout 2023?",
+        "expected": "constructor_performance",
+        "predicted": "driver_performance",
+        "confidence": 0.5887,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.589
+          ],
+          [
+            "podium_prediction",
+            0.553
+          ],
+          [
+            "season_and_history",
+            0.539
+          ]
+        ]
+      },
+      {
+        "id": 11,
+        "question": "Between Lewis Hamilton and Nico Rosberg at Mercedes, who crossed the line ahead more often?",
+        "expected": "head_to_head",
+        "predicted": "qualifying_and_grid",
+        "confidence": 0.5948,
+        "top_scores": [
+          [
+            "qualifying_and_grid",
+            0.595
+          ],
+          [
+            "head_to_head",
+            0.569
+          ],
+          [
+            "retirements_and_dnfs",
+            0.559
+          ]
+        ]
+      },
+      {
+        "id": 12,
+        "question": "Compare George Russell and Lewis Hamilton across their shared races in 2022.",
+        "expected": "head_to_head",
+        "predicted": "rephrase",
+        "confidence": 0.4514,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.451
+          ],
+          [
+            "retirements_and_dnfs",
+            0.448
+          ],
+          [
+            "race_and_circuit_facts",
+            0.444
+          ]
+        ]
+      },
+      {
+        "id": 14,
+        "question": "Did Max Verstappen outperform Sergio Perez during the 2023 season?",
+        "expected": "head_to_head",
+        "predicted": "podium_prediction",
+        "confidence": 0.5548,
+        "top_scores": [
+          [
+            "podium_prediction",
+            0.555
+          ],
+          [
+            "head_to_head",
+            0.478
+          ],
+          [
+            "retirements_and_dnfs",
+            0.456
+          ]
+        ]
+      },
+      {
+        "id": 15,
+        "question": "Who had the upper hand in race finishes, Fernando Alonso or Jenson Button at McLaren?",
+        "expected": "head_to_head",
+        "predicted": "rephrase",
+        "confidence": 0.5966,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.597
+          ],
+          [
+            "head_to_head",
+            0.587
+          ],
+          [
+            "podium_prediction",
+            0.57
+          ]
+        ]
+      },
+      {
+        "id": 21,
+        "question": "How many pole positions did Ayrton Senna secure in his career?",
+        "expected": "qualifying_and_grid",
+        "predicted": "rephrase",
+        "confidence": 0.3738,
+        "top_scores": [
+          [
+            "retirements_and_dnfs",
+            0.374
+          ],
+          [
+            "driver_performance",
+            0.355
+          ],
+          [
+            "qualifying_and_grid",
+            0.338
+          ]
+        ]
+      },
+      {
+        "id": 22,
+        "question": "Who climbed the most positions from their starting slot at the 2022 Belgian Grand Prix?",
+        "expected": "qualifying_and_grid",
+        "predicted": "rephrase",
+        "confidence": 0.6291,
+        "top_scores": [
+          [
+            "qualifying_and_grid",
+            0.629
+          ],
+          [
+            "race_and_circuit_facts",
+            0.615
+          ],
+          [
+            "pit_stops_and_strategy",
+            0.601
+          ]
+        ]
+      },
+      {
+        "id": 23,
+        "question": "How many times did Pierre Gasly reach Q3 in 2021?",
+        "expected": "qualifying_and_grid",
+        "predicted": "retirements_and_dnfs",
+        "confidence": 0.7598,
+        "top_scores": [
+          [
+            "retirements_and_dnfs",
+            0.76
+          ],
+          [
+            "pit_stops_and_strategy",
+            0.568
+          ],
+          [
+            "head_to_head",
+            0.504
+          ]
+        ]
+      },
+      {
+        "id": 24,
+        "question": "Who locked out the front row for the 2023 Monaco Grand Prix?",
+        "expected": "qualifying_and_grid",
+        "predicted": "race_and_circuit_facts",
+        "confidence": 0.6398,
+        "top_scores": [
+          [
+            "race_and_circuit_facts",
+            0.64
+          ],
+          [
+            "pit_stops_and_strategy",
+            0.61
+          ],
+          [
+            "qualifying_and_grid",
+            0.586
+          ]
+        ]
+      },
+      {
+        "id": 25,
+        "question": "What was Oscar Piastri's average starting grid slot in 2023?",
+        "expected": "qualifying_and_grid",
+        "predicted": "rephrase",
+        "confidence": 0.4543,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.454
+          ],
+          [
+            "pit_stops_and_strategy",
+            0.449
+          ],
+          [
+            "qualifying_and_grid",
+            0.445
+          ]
+        ]
+      },
+      {
+        "id": 29,
+        "question": "Which race in 2021 saw the highest number of total pit stops?",
+        "expected": "pit_stops_and_strategy",
+        "predicted": "rephrase",
+        "confidence": 0.6973,
+        "top_scores": [
+          [
+            "pit_stops_and_strategy",
+            0.697
+          ],
+          [
+            "qualifying_and_grid",
+            0.685
+          ],
+          [
+            "race_and_circuit_facts",
+            0.644
+          ]
+        ]
+      },
+      {
+        "id": 31,
+        "question": "Who moved to a different constructor between the 2022 and 2023 seasons?",
+        "expected": "season_and_history",
+        "predicted": "rephrase",
+        "confidence": 0.4849,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.485
+          ],
+          [
+            "out_of_scope",
+            0.364
+          ],
+          [
+            "constructor_performance",
+            0.358
+          ]
+        ]
+      },
+      {
+        "id": 33,
+        "question": "List all the drivers who competed in the 2012 Formula 1 season.",
+        "expected": "season_and_history",
+        "predicted": "driver_performance",
+        "confidence": 0.6727,
+        "top_scores": [
+          [
+            "driver_performance",
+            0.673
+          ],
+          [
+            "season_and_history",
+            0.599
+          ],
+          [
+            "constructor_performance",
+            0.538
+          ]
+        ]
+      },
+      {
+        "id": 36,
+        "question": "How many races did Daniel Ricciardo fail to finish in 2018?",
+        "expected": "retirements_and_dnfs",
+        "predicted": "rephrase",
+        "confidence": 0.6634,
+        "top_scores": [
+          [
+            "retirements_and_dnfs",
+            0.663
+          ],
+          [
+            "driver_performance",
+            0.655
+          ],
+          [
+            "season_and_history",
+            0.647
+          ]
+        ]
+      },
+      {
+        "id": 37,
+        "question": "What caused the most retirements across the 2020 Formula 1 season?",
+        "expected": "retirements_and_dnfs",
+        "predicted": "rephrase",
+        "confidence": 0.5573,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.557
+          ],
+          [
+            "driver_performance",
+            0.542
+          ],
+          [
+            "retirements_and_dnfs",
+            0.534
+          ]
+        ]
+      },
+      {
+        "id": 40,
+        "question": "How many times was Kevin Magnussen disqualified or not classified in his career?",
+        "expected": "retirements_and_dnfs",
+        "predicted": "rephrase",
+        "confidence": 0.5106,
+        "top_scores": [
+          [
+            "retirements_and_dnfs",
+            0.511
+          ],
+          [
+            "driver_performance",
+            0.486
+          ],
+          [
+            "qualifying_and_grid",
+            0.466
+          ]
+        ]
+      },
+      {
+        "id": 45,
+        "question": "Forecast whether George Russell will land on the podium at the 2024 Canadian Grand Prix starting P1.",
+        "expected": "podium_prediction",
+        "predicted": "rephrase",
+        "confidence": 0.477,
+        "top_scores": [
+          [
+            "podium_prediction",
+            0.477
+          ],
+          [
+            "race_and_circuit_facts",
+            0.386
+          ],
+          [
+            "qualifying_and_grid",
+            0.358
+          ]
+        ]
+      },
+      {
+        "id": 50,
+        "question": "Who won the 2022 FIFA World Cup final?",
+        "expected": "out_of_scope",
+        "predicted": "season_and_history",
+        "confidence": 0.5084,
+        "top_scores": [
+          [
+            "season_and_history",
+            0.508
+          ],
+          [
+            "out_of_scope",
+            0.474
+          ],
+          [
+            "head_to_head",
+            0.404
+          ]
+        ]
+      }
+    ],
+    "total_inference_ms": 530.47,
+    "avg_latency_ms": 10.609
+  }
+}
